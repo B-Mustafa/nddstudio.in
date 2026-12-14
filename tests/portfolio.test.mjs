@@ -52,8 +52,18 @@ test("SMB has a catalogue case study and the Shopify page only features Shopify 
   assert.ok(cases.includes("/work/smbbmt"));
   assert.match(html("/work/smbbmt"), /href="https:\/\/smbbmt\.ae\/"/);
   assert.match(html("/work/smbbmt"), /WooCommerce/);
-  assert.match(html("/work"), /Latest project/);
+
   assert.doesNotMatch(html("/services/shopify-development"), /href="\/work\/smbbmt"/);
+});
+
+test("SMB and Al Aiman lead the current portfolio together", () => {
+  const work = html("/work");
+  const cards = [...work.matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].map(m => m[1]);
+  assert.equal(cards.length, cases.length);
+  assert.match(cards[0], /href="\/work\/smbbmt"/);
+  assert.match(cards[1], /href="\/work\/al-aiman-sanitary"/);
+  assert.match(cards[1], /Website in progress/);
+  assert.deepEqual(cards.filter(c => c.includes("Latest project")), cards.slice(0, 2));
 });
 
 test("local review examples and staging links stay off public pages", () => {

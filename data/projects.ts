@@ -15,16 +15,17 @@ export type Project = {
   summary: string;
   url?: string;
   status?: string;
+  latest?: boolean;
   alt: string;
   width: number;
   height: number;
   tint: string;
 };
 
-// The first project is featured as the latest on the Work page.
+// Keep the current projects together at the top of the gallery.
 export const projects: Project[] = [
   {
-    slug: "smbbmt", name: "SMB Building Materials Trading", location: "Dubai, UAE", year: "2026",
+    slug: "smbbmt", name: "SMB Building Materials Trading", location: "Dubai, UAE", year: "2026", latest: true,
     categories: ["Web"], services: ["web", "design"],
     scope: ["WooCommerce", "WordPress", "B2B catalogue"],
     title: "A product catalogue for trade buyers in Dubai",
@@ -32,6 +33,16 @@ export const projects: Project[] = [
     url: "https://smbbmt.ae/",
     alt: "SMB Building Materials Trading homepage showing corner brackets and steel plates, with a link to the product catalogue",
     width: 1864, height: 893, tint: "#9eafb5",
+  },
+  {
+    slug: "al-aiman-sanitary", name: "Al Aiman Sanitary", location: "Godhra, Gujarat", year: "2026", latest: true,
+    categories: ["Brand", "Web"], services: ["marketing", "brand", "web"],
+    scope: ["Product reels", "Brand content", "Website design"],
+    title: "Product reels and a sanitaryware catalogue for Al Aiman",
+    summary: "We’re creating product reels for Al Aiman Sanitary in Godhra and building a website where customers can browse sanitaryware, taps and pipe fittings.",
+    status: "Website in progress",
+    alt: "Al Aiman Sanitary website design in progress with a basin, tap and product browsing options",
+    width: 1849, height: 886, tint: "#cab995",
   },
   {
     slug: "bintelsoor", name: "Bintelsoor", location: "Kuwait", year: "2025",
@@ -52,16 +63,6 @@ export const projects: Project[] = [
     url: "https://www.ibestfze.com/",
     alt: "I Best FZE Shopify homepage with separate choices to shop for shelving or request a site visit for an industrial installation",
     width: 1849, height: 941, tint: "#95a5c4",
-  },
-  {
-    slug: "al-aiman-sanitary", name: "Al Aiman Sanitary", location: "Godhra, Gujarat", year: "2026",
-    categories: ["Brand", "Web"], services: ["marketing", "brand", "web"],
-    scope: ["Product reels", "Brand content", "Website design"],
-    title: "Product reels and a sanitaryware catalogue for Al Aiman",
-    summary: "We create product reels for Al Aiman Sanitary in Godhra and are building a website for browsing sanitaryware, taps and pipe fittings.",
-    status: "Website in progress",
-    alt: "Al Aiman Sanitary website design in progress with a basin, tap and product browsing options",
-    width: 1849, height: 886, tint: "#cab995",
   },
   {
     slug: "godhra-jamaat", name: "Godhra Jamaat", location: "Godhra, Gujarat", year: "2024",

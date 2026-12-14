@@ -63,17 +63,15 @@ export default function WorkClient() {
               aria-label={`Preview ${project.name}`} aria-haspopup="dialog"
               onClick={() => { setIndex(i); dialog.current?.showModal(); }}>
               <ProjectCover project={project} priority={i < 2} />
-              {project === projects[0] && (
-                <span className="absolute left-3 top-3 rounded-full bg-[#111] px-3 py-1.5 text-xs font-medium text-white shadow-sm">Latest project</span>
-              )}
               <span className="absolute bottom-3 right-3 rounded-full w-10 h-10 grid place-items-center bg-[#111] text-white shadow-md transition-colors group-hover:bg-orange">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
                 </svg>
               </span>
             </button>
-            <div className="mt-6 flex gap-2 flex-wrap text-[11px] tracking-[.10em] uppercase font-medium text-[var(--orange-light)]">
-              {project.scope[0]} · {project.location} · {project.year}
+            <div className="mt-6 flex items-center gap-2 flex-wrap text-[11px] tracking-[.10em] uppercase font-medium text-[var(--orange-light)]">
+              {project.latest && <span className="rounded-full bg-[var(--orange-bg)] border border-[var(--orange-border)] px-2.5 py-1 text-[10px] tracking-wider">Latest project</span>}
+              <span>{project.scope[0]} · {project.location} · {project.year}</span>
             </div>
             <h2 className="font-syne font-extrabold text-[clamp(22px,2.4vw,32px)] leading-tight tracking-tight mt-2 break-words">
               <Link href={projectPath(project)} className="hover:text-accent">{project.name}</Link>

@@ -75,7 +75,10 @@ export default function Testimonials() {
                 <Link key={p.slug} href={projectPath(p)} className="group">
                   <ProjectCover project={p} />
                   <h3 className="font-syne text-lg font-bold mt-5 group-hover:text-accent">{p.name} →</h3>
-                  <p className="text-sm mt-2 text-fg-sec">{p.scope[0]} · {p.location}</p>
+                  <p className="text-sm mt-2 text-fg-sec">
+                    {p.latest && <span className="text-[var(--orange-light)]">Latest project · </span>}
+                    {p.scope[0]} · {p.location}
+                  </p>
                 </Link>
               ))}
             </div>
