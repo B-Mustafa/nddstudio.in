@@ -74,7 +74,7 @@ export default function CTASection() {
           {[
             { label: "Email",    value: "hello@nddstudio.in",    href: "mailto:hello@nddstudio.in" },
             { label: "Phone",    value: "Book a call",           href: "tel:+919106579181" },
-            { label: "Location", value: "Godhra, Gujarat, India", href: "#" },
+            { label: "Location", value: "Godhra, Gujarat, India", href: "/contact" },
           ].map((item) => (
             <a key={item.label} href={item.href} className="cta-contact-item text-center hover:opacity-80 transition-opacity">
               <div className="text-[8px] font-medium tracking-[0.14em] uppercase text-white/50 mb-0.5">{item.label}</div>

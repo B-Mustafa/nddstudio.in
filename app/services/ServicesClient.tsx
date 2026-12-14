@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { services } from "@/data/services";
+import { servicePath, type ServiceId } from "@/data/service-links";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,201 +14,6 @@ import HostingerPartner from "@/components/HostingerPartner";
 gsap.registerPlugin(ScrollTrigger);
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
-
-const services = [
-  {
-    id: "seo",
-    number: "01",
-    title: "SEO",
-    tagline: "Be found. Stay found.",
-    color: "#E8630A",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-      </svg>
-    ),
-    summary: "Rank higher, get found faster. We handle everything from on-page optimisation to technical audits and local SEO — so your ideal customers find you, not your competitors.",
-    deliverables: [
-      "Full technical SEO audit",
-      "On-page optimisation",
-      "Keyword research & strategy",
-      "Local SEO & Google Business",
-      "Backlink building",
-      "Core Web Vitals fixes",
-      "Monthly ranking reports",
-    ],
-    process: [
-      { step: "Audit", desc: "We analyse your current rankings, site structure, and competitors." },
-      { step: "Strategy", desc: "Build a keyword map and content plan targeted at your actual customers." },
-      { step: "Optimise", desc: "Fix technical issues, rewrite meta, restructure pages for search intent." },
-      { step: "Build", desc: "Create content and earn backlinks that grow domain authority." },
-      { step: "Report", desc: "Monthly reports showing ranking movement, traffic, and conversions." },
-    ],
-    results: ["Page 4 → #2 in 60 days", "3× organic traffic", "40% more leads from search"],
-    timeline: "Results visible in 30–90 days",
-    startingAt: "₹15,000/mo",
-  },
-  {
-    id: "web",
-    number: "02",
-    title: "Website Design & Dev",
-    tagline: "Fast, beautiful, built to convert.",
-    color: "#5E6AD2",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
-      </svg>
-    ),
-    summary: "Websites built in Next.js or Webflow that load in under 2 seconds, look incredible on every device, and are designed with one goal — turning visitors into customers.",
-    deliverables: [
-      "UI/UX design in Figma",
-      "Next.js or Webflow development",
-      "Mobile-first, responsive layout",
-      "CMS integration",
-      "SEO-ready structure",
-      "Performance optimisation (98+ Lighthouse)",
-      "3 months post-launch support",
-    ],
-    process: [
-      { step: "Discovery", desc: "Understand your goals, audience, and what success looks like." },
-      { step: "Design", desc: "Wireframes → high-fidelity Figma mockups. You approve before we build." },
-      { step: "Build", desc: "Clean, scalable code. Daily updates so you always know where we're at." },
-      { step: "Test", desc: "Cross-device testing, performance audits, accessibility checks." },
-      { step: "Launch", desc: "Go live + handover walkthrough so you can manage your own site." },
-    ],
-    results: ["40% more conversions post-redesign", "98 Lighthouse score", "Launched in 3 weeks"],
-    timeline: "2–5 weeks from kickoff",
-    startingAt: "₹30,000",
-  },
-  {
-    id: "apps",
-    number: "03",
-    title: "App Development",
-    tagline: "From idea to App Store, fast.",
-    color: "#1DA8A0",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" />
-      </svg>
-    ),
-    summary: "iOS, Android, and cross-platform apps that users actually want to keep. We handle product thinking, design, development, and App Store submission — end to end.",
-    deliverables: [
-      "Product scoping & wireframes",
-      "React Native or Flutter development",
-      "iOS & Android builds",
-      "Backend API development",
-      "App Store & Play Store submission",
-      "Push notifications & analytics",
-      "Post-launch maintenance",
-    ],
-    process: [
-      { step: "Scope", desc: "Define the MVP — what's essential for launch vs. what can wait." },
-      { step: "Design", desc: "Full UI/UX in Figma. Native patterns for iOS and Android." },
-      { step: "Build", desc: "Sprint-based development with weekly demos you can actually interact with." },
-      { step: "Test", desc: "Beta testing, crash reporting, performance profiling on real devices." },
-      { step: "Ship", desc: "App Store and Play Store submission, then v1 is live." },
-    ],
-    results: ["10k+ downloads in 90 days", "4.7★ App Store rating", "Shipped in 6 weeks"],
-    timeline: "4–10 weeks from kickoff",
-    startingAt: "₹80,000",
-  },
-  {
-    id: "design",
-    number: "04",
-    title: "UI / UX Design",
-    tagline: "Interfaces people actually enjoy.",
-    color: "#E84393",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
-      </svg>
-    ),
-    summary: "Clean, intentional design that guides users where you need them. From user research to polished Figma files ready for any developer — we make complex products feel simple.",
-    deliverables: [
-      "User research & personas",
-      "Information architecture",
-      "Wireframes & prototypes",
-      "High-fidelity Figma designs",
-      "Design system & component library",
-      "Interaction specs for developers",
-      "Usability testing",
-    ],
-    process: [
-      { step: "Research", desc: "User interviews, competitor audits, and heatmap analysis." },
-      { step: "Architecture", desc: "Sitemap, user flows, and information hierarchy." },
-      { step: "Wireframe", desc: "Low-fidelity layouts to test structure before any styling." },
-      { step: "Design", desc: "High-fidelity screens with your brand applied at every pixel." },
-      { step: "Handoff", desc: "Developer-ready Figma with specs, assets, and a design system." },
-    ],
-    results: ["30% lower bounce rate", "2× time on site", "User testing scored 9.1/10"],
-    timeline: "1–3 weeks per project",
-    startingAt: "₹20,000",
-  },
-  {
-    id: "brand",
-    number: "05",
-    title: "Brand & Graphic Design",
-    tagline: "Look the part. Everywhere.",
-    color: "#F4935A",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" />
-      </svg>
-    ),
-    summary: "Your brand is your first impression. We build identities that look sharp on a business card, a website, a billboard, and an Instagram story — consistent and unmistakeable everywhere.",
-    deliverables: [
-      "Logo design (3 concepts)",
-      "Brand guidelines document",
-      "Color system & typography",
-      "Business card & stationery",
-      "Social media templates",
-      "Presentation template",
-      "All files in every format",
-    ],
-    process: [
-      { step: "Brief", desc: "Understand your brand positioning, audience, and competitors." },
-      { step: "Concepts", desc: "Three distinct logo directions — we present rationale, not just visuals." },
-      { step: "Refine", desc: "Two rounds of revisions on your chosen direction." },
-      { step: "System", desc: "Build the full identity — colors, typography, usage rules." },
-      { step: "Deliver", desc: "Every file format you'll ever need, organised and ready to use." },
-    ],
-    results: ["Used by 50+ businesses", "Brand kit in 5 days", "Zero revision disputes"],
-    timeline: "5–10 business days",
-    startingAt: "₹12,000",
-  },
-  {
-    id: "marketing",
-    number: "06",
-    title: "Digital Marketing",
-    tagline: "Growth that compounds.",
-    color: "#28C840",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-      </svg>
-    ),
-    summary: "Google Ads, Meta campaigns, and content strategy that generates real leads — not just impressions. Every rupee tracked, every campaign optimised for cost-per-acquisition.",
-    deliverables: [
-      "Google Ads setup & management",
-      "Meta (Facebook/Instagram) ads",
-      "Campaign strategy & creative",
-      "A/B testing & optimisation",
-      "Conversion tracking setup",
-      "Monthly performance reports",
-      "Competitor ad intelligence",
-    ],
-    process: [
-      { step: "Audit", desc: "Review current spend, tracking, and what's actually working." },
-      { step: "Strategy", desc: "Define target audience, funnel, and budget allocation." },
-      { step: "Launch", desc: "Build campaigns, creatives, and tracking from scratch." },
-      { step: "Optimise", desc: "Weekly bid adjustments, creative testing, audience refinement." },
-      { step: "Report", desc: "Monthly report with spend, CPA, ROAS, and recommendations." },
-    ],
-    results: ["3.2× ROAS on Meta", "CPA down 55%", "₹2L budget → ₹6.5L revenue"],
-    timeline: "Campaigns live in 5–7 days",
-    startingAt: "₹20,000/mo",
-  },
-];
 
 const faqs = [
   {
@@ -340,7 +147,7 @@ export default function ServicesClient() {
 
   // Animate detail panel on service switch
   const panelRef = useRef<HTMLDivElement>(null);
-  const handleServiceSwitch = (id: string) => {
+  const handleServiceSwitch = (id: ServiceId) => {
     if (id === activeService) return;
     gsap.to(panelRef.current, {
       opacity: 0, y: 12, duration: 0.18, ease: "power2.in",
@@ -400,14 +207,13 @@ export default function ServicesClient() {
                 </span>
               </h1>
 
-              <p className="srv-hero-sub text-[15px] lg:text-[18px] font-light leading-relaxed max-w-xl mb-10" style={{ color: "var(--fg-muted)" }}>
-                Every digital service your business needs — under one roof, with one point of contact,
-                and zero subcontracting. What you see is exactly what you get.
+              <p className="srv-hero-sub text-[15px] lg:text-[18px] font-light leading-relaxed max-w-xl mb-10" style={{ color: "var(--fg-secondary)" }}>
+                Compare web design, app development, SEO, UI/UX, branding and digital marketing from our studio in Godhra, Gujarat. Explore the scope, starting price and timeline for each service.
               </p>
 
               <div className="srv-hero-cta flex flex-wrap gap-3">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="text-white text-[13px] font-medium px-6 py-3 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
                   style={{ background: "var(--orange)" }}
                 >
@@ -429,12 +235,9 @@ export default function ServicesClient() {
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
               <div className="srv-cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {services.map((svc) => (
-                  <button
+                  <Link
                     key={svc.id}
-                    onClick={() => {
-                      handleServiceSwitch(svc.id);
-                      document.getElementById("services-detail")?.scrollIntoView({ behavior: "smooth" });
-                    }}
+                    href={servicePath(svc.id)}
                     className="srv-card text-left rounded-xl p-6 group transition-all duration-300"
                     style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                     onMouseEnter={(e) => {
@@ -499,7 +302,7 @@ export default function ServicesClient() {
                         {svc.startingAt}
                       </span>
                     </div>
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -589,7 +392,7 @@ export default function ServicesClient() {
                           </div>
                         </div>
                         <Link
-                          href="/#contact"
+                          href="/contact"
                           className="text-white text-[12px] font-medium px-4 py-2.5 rounded-lg whitespace-nowrap transition-all hover:scale-[1.03]"
                           style={{ background: activeData.color }}
                         >
@@ -606,6 +409,9 @@ export default function ServicesClient() {
                         <p className="text-[13px] font-light leading-relaxed mb-6" style={{ color: "var(--fg-secondary)" }}>
                           {activeData.summary}
                         </p>
+                        <Link className="inline-block mb-5 text-sm text-accent underline underline-offset-4" href={servicePath(activeData.id)}>
+                          Explore {activeData.title} →
+                        </Link>
 
                         <div className="mb-6">
                           <div className="text-[9px] font-medium tracking-[0.14em] uppercase mb-3" style={{ color: "var(--fg-faint)" }}>
@@ -700,7 +506,7 @@ export default function ServicesClient() {
                             <span style={{ color: "var(--fg-primary)" }}>{activeData.title}</span>?
                           </p>
                           <Link
-                            href="/#contact"
+                            href="/contact"
                             className="flex-shrink-0 text-white text-[11px] font-medium px-4 py-2 rounded-lg transition-all hover:scale-[1.03]"
                             style={{ background: activeData.color }}
                           >
@@ -806,7 +612,7 @@ export default function ServicesClient() {
                         {bundle.save}
                       </span>
                       <Link
-                        href="/#contact"
+                        href="/contact"
                         className="text-[11px] font-medium px-4 py-2 rounded-lg transition-all hover:scale-[1.03]"
                         style={{ border: `1px solid ${bundle.color}35`, color: bundle.color }}
                       >
@@ -895,7 +701,7 @@ export default function ServicesClient() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     className="bg-white font-bold text-[13px] px-7 py-3.5 rounded-lg transition-all hover:bg-white/90 hover:scale-[1.03]"
                     style={{ color: "var(--orange)" }}
                   >

@@ -223,8 +223,8 @@ export default function WorkClient() {
                 <span className="work-h1-1 block text-[clamp(46px,8vw,100px)]" style={{ color: "var(--fg-primary)" }}>Proof over</span>
                 <span className="work-h1-2 block text-[clamp(46px,8vw,100px)]" style={{ color: "var(--orange)" }}>promises.</span>
               </h1>
-              <p className="work-hero-sub text-[15px] lg:text-[18px] font-light leading-relaxed max-w-xl mb-12" style={{ color: "var(--fg-muted)" }}>
-                Real websites, real apps, real results — built for businesses across India, Kuwait, UAE, and beyond. Click any project to preview it live.
+              <p className="work-hero-sub text-[15px] lg:text-[18px] font-light leading-relaxed max-w-xl mb-12" style={{ color: "var(--fg-secondary)" }}>
+                Explore the Godhra Jamaat community website, Bintelsoor’s Shopify store in Kuwait and the I Best FZE product catalogue in the UAE. Select a project for a live preview.
               </p>
               <div className="flex flex-wrap gap-10">
                 {[
@@ -378,6 +378,7 @@ export default function WorkClient() {
                     <iframe
                       ref={iframeRef}
                       key={iframeKey}
+                      loading="lazy"
                       src={featured.url}
                       title={`${featured.title} live preview`}
                       className="w-full h-full"
@@ -432,6 +433,7 @@ export default function WorkClient() {
                       </div>
                       <h3 className="font-syne font-extrabold text-[13px] tracking-tight mb-0.5" style={{ color: "var(--fg-primary)" }}>{project.title}</h3>
                       <p className="text-[9px] font-medium tracking-[0.08em] uppercase mb-2" style={{ color: project.color }}>{project.type}</p>
+                      <p className="text-xs leading-relaxed mb-3 text-fg-sec">{project.scope.join(" · ")}</p>
                       <div className="flex flex-wrap gap-1">
                         {project.tags.slice(0, 2).map(tag => (
                           <span key={tag} className="text-[8px] font-medium px-1.5 py-0.5 rounded-md"

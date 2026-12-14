@@ -132,22 +132,22 @@ export default function Hero() {
         </h1>
 
         {/* Sub */}
-        <p className="hero-sub max-w-lg mx-auto text-[15px] lg:text-[17px] leading-relaxed font-light mb-10" style={{ color: "var(--fg-muted)" }}>
-          SEO, websites, apps, and design — built to perform,
-          delivered on time, obsessed with your growth.
+        <p className="hero-sub max-w-lg mx-auto text-[15px] lg:text-[17px] leading-relaxed font-light mb-10" style={{ color: "var(--fg-secondary)" }}>
+          NDD Studio is a web design and SEO agency in Godhra, Gujarat.
+          We build business websites, Shopify stores and apps for clients in India and abroad.
         </p>
 
         {/* CTAs */}
         <div className="hero-ctas flex flex-col sm:flex-row gap-3 justify-center items-center">
           <a
-            href="#contact"
+            href="/contact"
             className="text-white font-medium text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.97]"
             style={{ background: "var(--orange)" }}
           >
             Start a project →
           </a>
           <a
-            href="#services"
+            href="/services"
             className="font-light text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.02]"
             style={{ border: "1.5px solid var(--border-strong)", color: "var(--fg-primary)" }}
           >

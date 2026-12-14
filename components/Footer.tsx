@@ -3,13 +3,18 @@
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { serviceLinks } from "@/data/service-links";
 import Logo from "./Logo";
 import HostingerPartner from "./HostingerPartner";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const serviceLinks = ["SEO", "Website Design & Dev", "App Development", "UI / UX Design", "Brand & Graphic Design", "Digital Marketing"];
-const studioLinks  = ["About", "Work", "Process", "Blog", "Contact"];
+const studioLinks = [
+  { name: "About NDD Studio", href: "/about" },
+  { name: "Our work", href: "/work" },
+  { name: "Our process", href: "/#process" },
+  { name: "Contact", href: "/contact" },
+];
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -44,19 +49,18 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-[12px] font-light leading-relaxed max-w-[200px]" style={{ color: "var(--fg-faint)" }}>
-              Built for businesses that want to grow — not just look good.
+              Web design, SEO and app development in Godhra, Gujarat.
             </p>
             <HostingerPartner compact />
             <div className="flex gap-3 mt-5">
               {[
-                { id: "in", href: "https://linkedin.com" },
-                { id: "tw", href: "https://twitter.com" },
-                { id: "ig", href: "https://instagram.com/nddstudio.in" },
-                { id: "gh", href: "https://github.com/B-Mustafa" },
+                { id: "ig", label: "NDD Studio on Instagram", href: "https://instagram.com/nddstudio.in" },
+                { id: "gh", label: "Mustafa on GitHub", href: "https://github.com/B-Mustafa" },
               ].map((s) => (
                 <a
                   key={s.id}
                   href={s.href}
+                  aria-label={s.label}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-7 h-7 rounded-md flex items-center justify-center text-[9px] font-medium transition-all duration-200 hover:scale-110"
@@ -83,16 +87,16 @@ export default function Footer() {
           <div className="footer-col">
             <div className="text-[9px] font-medium tracking-[0.14em] uppercase mb-4" style={{ color: "var(--fg-faint)" }}>Services</div>
             <ul className="flex flex-col gap-2.5">
-              {serviceLinks.map((link) => (
-                <li key={link}>
+              {Object.values(serviceLinks).map((link) => (
+                <li key={link.name}>
                   <a
-                    href="#services"
+                    href={`/services/${link.slug}`}
                     className="text-[12px] font-light transition-colors duration-200"
-                    style={{ color: "var(--fg-muted)" }}
+                    style={{ color: "var(--fg-secondary)" }}
                     onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-primary)")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-muted)")}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-secondary)")}
                   >
-                    {link}
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -103,24 +107,24 @@ export default function Footer() {
             <div className="text-[9px] font-medium tracking-[0.14em] uppercase mb-4" style={{ color: "var(--fg-faint)" }}>Studio</div>
             <ul className="flex flex-col gap-2.5 mb-6">
               {studioLinks.map((link) => (
-                <li key={link}>
+                <li key={link.name}>
                   <a
-                    href={`#${link.toLowerCase()}`}
+                    href={link.href}
                     className="text-[12px] font-light transition-colors duration-200"
-                    style={{ color: "var(--fg-muted)" }}
+                    style={{ color: "var(--fg-secondary)" }}
                     onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-primary)")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-muted)")}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-secondary)")}
                   >
-                    {link}
+                    {link.name}
                   </a>
                 </li>
               ))}
             </ul>
             <div style={{ borderTop: "1px solid var(--border)", paddingTop: "20px" }}>
               <div className="text-[9px] font-medium tracking-[0.14em] uppercase mb-3" style={{ color: "var(--fg-faint)" }}>Get in touch</div>
-              <a href="mailto:hello@nddstudio.in" className="text-[12px] font-light block mb-1 transition-colors" style={{ color: "var(--fg-muted)" }}
+              <a href="mailto:hello@nddstudio.in" className="text-[12px] font-light block mb-1 transition-colors" style={{ color: "var(--fg-secondary)" }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--orange)")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-muted)")}>
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--fg-secondary)")}>
                 hello@nddstudio.in
               </a>
 

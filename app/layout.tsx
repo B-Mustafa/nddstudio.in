@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { StudioData } from "@/components/StructuredData";
+import { origin } from "@/lib/site";
 import { Syne, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import ThemeProvider from "@/components/ThemeProvider";
@@ -23,24 +25,14 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NDD.Studio — Digital. Done different.",
-  description:
-    "SEO, websites, apps, and design — built to perform, delivered on time, obsessed with your growth. Based in Godhra, Gujarat, India.",
-  keywords: ["web design", "SEO", "app development", "UI UX design", "digital studio", "Godhra", "Gujarat", "India"],
-  openGraph: {
-    title: "NDD.Studio — Digital. Done different.",
-    description: "SEO, websites, apps, and design — built to perform, delivered on time, obsessed with your growth.",
-    url: "https://nddstudio.in",
-    siteName: "NDD.Studio",
-    locale: "en_IN",
-    type: "website",
+  metadataBase: new URL(origin),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64 96x96", type: "image/x-icon" },
+      { url: "/favicon.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "NDD.Studio — Digital. Done different.",
-    description: "SEO, websites, apps, and design — built to perform, delivered on time, obsessed with your growth.",
-  },
-  metadataBase: new URL("https://nddstudio.in"),
 };
 
 const themeScript = `(function(){try{var s=localStorage.getItem('ndd-theme');if(s==='light'||s==='dark'){document.documentElement.setAttribute('data-theme',s);}else{var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',d);}}catch(e){}})();`;
@@ -52,12 +44,13 @@ export default function RootLayout({
     <html lang="en" className={`${syne.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <body className="grain" suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <StudioData />
         <ThemeProvider>
           <SmoothScroll>
-          <SpeedInsights/>
-           <Analytics/>
-          {children}
-          <Chatbot />
+            <SpeedInsights />
+            <Analytics />
+            {children}
+            <Chatbot />
           </SmoothScroll>
         </ThemeProvider>
       </body>

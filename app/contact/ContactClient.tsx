@@ -153,8 +153,8 @@ export default function ContactClient() {
                     <span className="block text-[clamp(44px,8vw,88px)]" style={{ color: "var(--fg-primary)" }}>Start something</span>
                     <span className="block text-[clamp(44px,8vw,88px)]" style={{ color: "var(--orange)" }}>great.</span>
                   </h1>
-                  <p className="contact-sub text-[15px] lg:text-[17px] font-light leading-relaxed" style={{ color: "var(--fg-muted)" }}>
-                    Fill the form or reach out directly. Free consultation, no commitment, response within 24 hours.
+                  <p className="contact-sub text-[15px] lg:text-[17px] font-light leading-relaxed" style={{ color: "var(--fg-secondary)" }}>
+                    Tell NDD Studio about your website, app or marketing project. Our Godhra team will reply within 24 hours to arrange a free consultation.
                   </p>
                 </div>
 

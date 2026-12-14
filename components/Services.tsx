@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import { servicePath } from "@/data/service-links";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,42 +9,48 @@ gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
+    id: "seo",
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>,
     title: "SEO",
-    desc: "Rank higher, get found faster. On-page, technical, and local SEO that actually moves the needle.",
+    desc: "Technical audits, on-page improvements and local SEO to help customers find your business.",
     tag: "Search",
   },
   {
+    id: "web",
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
     title: "Website Design & Dev",
-    desc: "Fast, beautiful websites in Next.js or Webflow. Mobile-first, performance-obsessed, always on time.",
+    desc: "Business websites, Shopify stores and product catalogues designed for mobile visitors.",
     tag: "Web",
   },
   {
+    id: "apps",
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>,
     title: "App Development",
     desc: "iOS, Android, cross-platform. From idea to App Store — apps your users actually keep.",
     tag: "Mobile",
   },
   {
+    id: "design",
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>,
     title: "UI / UX Design",
     desc: "Figma-to-production design with a clear user journey. Interfaces that look good and convert better.",
     tag: "Design",
   },
   {
+    id: "brand",
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>,
     title: "Brand & Graphic Design",
     desc: "Logos, brand kits, social assets, print collateral — sharp everywhere, every format.",
     tag: "Brand",
   },
   {
+    id: "marketing",
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
     title: "Digital Marketing",
     desc: "Google Ads, Meta campaigns, content strategy — tuned to your audience and budget.",
     tag: "Growth",
   },
-];
+] as const;
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -78,8 +85,8 @@ export default function Services() {
             What we do
           </p>
           <h2 className="font-syne font-extrabold text-[clamp(32px,5vw,52px)] leading-[1] tracking-tight" style={{ color: "var(--fg-primary)" }}>
-            Every service your<br />
-            <span style={{ color: "var(--fg-muted)" }}>business needs.</span>
+            Web design, SEO<br />
+            <span style={{ color: "var(--fg-secondary)" }}>and digital services.</span>
           </h2>
         </div>
 
@@ -88,7 +95,8 @@ export default function Services() {
           style={{ borderColor: "var(--border)", border: "1px solid var(--border)" }}
         >
           {services.map((svc) => (
-            <div
+            <a
+              href={servicePath(svc.id)}
               key={svc.title}
               className="service-card group p-7 lg:p-8 cursor-pointer"
               style={{ background: "var(--bg-card)", transition: "background 0.3s ease" }}
@@ -109,7 +117,7 @@ export default function Services() {
               <h3 className="font-syne font-extrabold text-[16px] mb-2.5 tracking-tight" style={{ color: "var(--fg-primary)" }}>
                 {svc.title}
               </h3>
-              <p className="text-[12px] leading-relaxed font-light mb-5" style={{ color: "var(--fg-muted)" }}>
+              <p className="text-[12px] leading-relaxed font-light mb-5" style={{ color: "var(--fg-secondary)" }}>
                 {svc.desc}
               </p>
               <span
@@ -118,7 +126,7 @@ export default function Services() {
               >
                 {svc.tag} →
               </span>
-            </div>
+            </a>
           ))}
         </div>
       </div>

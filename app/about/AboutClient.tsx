@@ -281,21 +281,20 @@ export default function AboutClient() {
                 </span>
               </h1>
 
-              <p className="about-hero-sub text-[15px] lg:text-[18px] font-light leading-relaxed max-w-xl mb-10" style={{ color: "var(--fg-muted)" }}>
-                A lean, obsessive digital studio from Godhra, Gujarat. We don&apos;t do fluff — just sharp
-                digital work that grows your business, delivered on time, every time.
+              <p className="about-hero-sub text-[15px] lg:text-[18px] font-light leading-relaxed max-w-xl mb-10" style={{ color: "var(--fg-secondary)" }}>
+                Mustafa Bhikhapur started NDD Studio in Godhra, Gujarat in 2022. Today we design websites, build apps and manage SEO for businesses in India and abroad.
               </p>
 
               <div className="about-hero-cta flex flex-wrap gap-3">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="text-white text-[13px] font-medium px-6 py-3 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
                   style={{ background: "var(--orange)" }}
                 >
                   Work with us →
                 </Link>
                 <Link
-                  href="/#work"
+                  href="/work"
                   className="text-[13px] font-light px-6 py-3 rounded-lg transition-all duration-200 hover:scale-[1.02]"
                   style={{ border: "1.5px solid var(--border-strong)", color: "var(--fg-primary)" }}
                 >
@@ -682,7 +681,7 @@ export default function AboutClient() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="bg-white font-bold text-[13px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:bg-white/90 hover:scale-[1.03]"
                   style={{ color: "var(--orange)" }}
                 >

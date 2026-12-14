@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://nddstudio.in/sitemap.xml

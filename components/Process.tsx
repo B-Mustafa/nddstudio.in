@@ -114,7 +114,7 @@ export default function Process() {
             <span style={{ color: "var(--fg-primary)" }}>2–6 weeks</span>. We move fast without cutting corners.
           </p>
           <a
-            href="#contact"
+            href="/contact"
             className="flex-shrink-0 text-[12px] font-medium px-5 py-2.5 rounded-lg transition-all duration-200 hover:scale-[1.02]"
             style={{ border: "1px solid var(--orange-border)", color: "var(--orange)" }}
             onMouseEnter={(e) => (e.currentTarget.style.borderColor = "var(--orange)")}
