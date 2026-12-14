@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useState, useEffect } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -19,40 +18,33 @@ const linkHref = (link: string) => {
 export default function Navbar() {
   const [scrolled, setScrolled]   = useState(false);
   const [menuOpen, setMenuOpen]   = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    gsap.from(navRef.current, {
-      y: -64, opacity: 0, duration: 0.7, delay: 0.1, ease: "power3.out",
-    });
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      className="studio-header fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
       style={{
         background: scrolled ? "var(--bg-nav)" : "transparent",
         backdropFilter: scrolled ? "blur(12px)" : "none",
         borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
       }}
     >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-3 group">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="/" className="flex items-center gap-2 sm:gap-3 group">
           <div className="transition-transform duration-200 group-hover:scale-105">
             <Logo size={34} />
           </div>
           <div>
-            <div className="font-syne font-extrabold text-[15px] tracking-tight leading-none" style={{ color: "var(--fg-primary)" }}>
+            <div className="font-syne font-extrabold text-[12px] min-[390px]:text-[15px] tracking-tight leading-none" style={{ color: "var(--fg-primary)" }}>
               NDD<span style={{ color: "var(--orange)" }}>.</span>Studio
             </div>
-            <div className="text-[8px] tracking-[0.14em] uppercase mt-0.5" style={{ color: "var(--fg-faint)" }}>
+            <div className="text-[7px] min-[390px]:text-[8px] tracking-[0.14em] uppercase mt-0.5" style={{ color: "var(--fg-faint)" }}>
               Digital. Done different.
             </div>
           </div>
@@ -65,9 +57,9 @@ export default function Navbar() {
               key={link}
               href={linkHref(link)}
               className="text-[12px] font-dm relative group/link transition-colors duration-200"
-              style={{ color: "var(--fg-muted)" }}
+              style={{ color: "var(--fg-secondary)" }}
               onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "var(--fg-primary)")}
-              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "var(--fg-muted)")}
+              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "var(--fg-secondary)")}
             >
               {link}
               <span
@@ -92,12 +84,14 @@ export default function Navbar() {
         </div>
 
         {/* Mobile */}
-        <div className="md:hidden flex items-center gap-3">
+        <div className="md:hidden flex items-center gap-1 sm:gap-3">
           <ThemeToggle />
           <button
             className="flex flex-col gap-1.5 p-2"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <span className="block w-5 h-0.5 transition-all duration-300" style={{ background: "var(--fg-primary)", transform: menuOpen ? "rotate(45deg) translateY(8px)" : "none" }} />
             <span className="block w-5 h-0.5 transition-all duration-300" style={{ background: "var(--fg-primary)", opacity: menuOpen ? 0 : 1 }} />
@@ -107,7 +101,9 @@ export default function Navbar() {
       </nav>
 
       <div
+        id="mobile-navigation"
         className="md:hidden overflow-hidden transition-all duration-300"
+        inert={!menuOpen}
         style={{
           maxHeight: menuOpen ? "320px" : "0",
           background: "var(--bg-nav)",
@@ -120,7 +116,7 @@ export default function Navbar() {
               key={link}
               href={linkHref(link)}
               className="text-[14px] transition-colors py-1"
-              style={{ color: "var(--fg-muted)" }}
+              style={{ color: "var(--fg-secondary)" }}
               onClick={() => setMenuOpen(false)}
             >
               {link}

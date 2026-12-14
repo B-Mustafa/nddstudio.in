@@ -148,6 +148,15 @@ body {
   pointer-events: none;
 }
 
+/* Keep navigation usable even when a browser suspends animations. */
+@media (prefers-reduced-motion: no-preference) {
+  .studio-header { animation: header-enter 400ms ease-out; }
+  @keyframes header-enter {
+    from { transform: translateY(-6px); opacity: 0.85; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
 /* ─── ANIMATIONS ─── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
