@@ -192,3 +192,10 @@ body {
   a, button { cursor: none !important; }
 }
 
+
+html:has(.portfolio-preview[open]) { overflow: hidden; }
+/* The custom cursor is behind native modal dialogs. */
+@media (pointer: fine) {
+  .portfolio-preview, .portfolio-preview * { cursor: auto !important; }
+  .portfolio-preview :is(a, button) { cursor: pointer !important; }
+}

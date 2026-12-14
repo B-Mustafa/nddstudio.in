@@ -1,0 +1,55 @@
+// Run with node --test tests/portfolio.test.mjs after npm run build.
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { test } from "node:test";
+
+const origin = "https://www.nddstudio.in";
+const read = path => readFileSync(".next/server/app/" + path, "utf8");
+const sitemap = read("sitemap.xml.body");
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+const paths = urls.map(url => new URL(url).pathname);
+const cases = paths.filter(path => path.startsWith("/work/"));
+const html = path => read((path === "/" ? "index" : path.slice(1)) + ".html").replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");
+
+test("the sitemap contains unique, crawlable, self-canonical pages", () => {
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(paths.includes("/services/shopify-development"));
+  assert.ok(cases.length >= 6);
+  const titles = new Set();
+  for (const url of urls) {
+    const u = new URL(url);
+    assert.equal(u.origin, origin);
+    const body = html(u.pathname);
+    assert.ok(body.includes('rel="canonical" href="' + url.replace(/\/$/, "") + '"'), url);
+    assert.equal((body.match(/<h1[ >]/g) || []).length, 1, url);
+    assert.doesNotMatch(body, /name="robots" content="[^"]*noindex/i);
+    const title = body.match(/<title>(.+?)<\/title>/)?.[1];
+    assert.ok(title && !titles.has(title), url);
+    titles.add(title);
+    for (const ld of body.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(ld[1]);
+  }
+});
+
+test("project links and local screenshots are present before hydration", () => {
+  const work = html("/work");
+  assert.doesNotMatch(work, /<iframe\b/);
+  assert.match(work, /Website in progress/);
+  assert.match(work, /Al Aiman Sanitary/);
+  assert.match(work, /https:\/\/bintelsoor.com\//);
+  assert.match(work, /https:\/\/www.ibestfze.com\//);
+  for (const path of cases) {
+    assert.ok(work.includes('href="' + path + '"'), path);
+    assert.ok(work.includes('src="' + path + '.webp"'), path);
+    assert.ok(existsSync("public" + path + ".webp"));
+    const story = html(path);
+    assert.ok(story.includes(origin + path + ".webp"), path);
+    assert.match(story, /BreadcrumbList/);
+    assert.match(story, /CreativeWork/);
+  }
+});
+
+test("local review examples and staging links stay off public pages", () => {
+  for (const path of paths) {
+    assert.doesNotMatch(html(path), /fictional reviews|Layout samples|Sample ·|alaiman\.vercel\.app|sample-store/);
+  }
+});

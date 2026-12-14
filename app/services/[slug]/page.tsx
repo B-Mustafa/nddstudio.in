@@ -4,6 +4,7 @@ import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { StructuredData } from "@/components/StructuredData";
+import { projects, projectPath } from "@/data/projects";
 import { guides } from "@/data/service-guides";
 import { serviceLinks, servicePath } from "@/data/service-links";
 import { services } from "@/data/services";
@@ -125,6 +126,15 @@ export default async function ServicePage({ params }: Props) {
               <h2 className={heading}>What to send us</h2>
               <p className={`mt-5 ${copy}`}>{guide.brief}</p>
               <Link href="/contact" className="inline-block mt-6 text-[var(--orange-light)] hover:underline">Share your project brief →</Link>
+            </div>
+          </section>
+          <section className="pt-12">
+            <h2 className={heading}>Related projects</h2>
+            <div className="mt-5 flex gap-5 flex-wrap text-sm">
+              {id === "web" && <Link className="text-[var(--orange-light)] hover:underline" href="/services/shopify-development">Shopify development →</Link>}
+              {projects.filter(p => p.services.includes(id)).slice(0, 3).map(p => (
+                <Link key={p.slug} href={projectPath(p)} className="hover:underline">{p.name} →</Link>
+              ))}
             </div>
           </section>
           <div className="py-12 flex flex-wrap gap-4 justify-between">

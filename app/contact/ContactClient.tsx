@@ -16,9 +16,10 @@ interface FormData {
   service: string; budget: string; message: string;
 }
 
+const shopify = "Shopify store or redesign";
 const services = [
-  "SEO & Search", "Website Design & Dev", "App Development",
-  "UI / UX Design", "Brand & Graphic Design", "Digital Marketing",
+  "SEO & Search", "Website Design & Dev", shopify, "App Development",
+  "UI / UX Design", "Brand & Graphic Design", "Product reels", "Digital Marketing",
   "Multiple services / not sure yet",
 ];
 const budgets = [
@@ -82,6 +83,9 @@ export default function ContactClient() {
   };
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("service") === "shopify") {
+      setFormData(current => current.service ? current : { ...current, service: shopify });
+    }
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.1 });
       tl.from(".contact-eyebrow", { opacity: 0, y: 20, duration: 0.6, ease: "power3.out" })

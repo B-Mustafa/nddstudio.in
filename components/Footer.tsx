@@ -87,6 +87,7 @@ export default function Footer() {
           <div className="footer-col">
             <div className="text-[9px] font-medium tracking-[0.14em] uppercase mb-4" style={{ color: "var(--fg-faint)" }}>Services</div>
             <ul className="flex flex-col gap-2.5">
+              <li><a href="/services/shopify-development" className="text-xs text-fg-sec hover:text-fg">Shopify development</a></li>
               {Object.values(serviceLinks).map((link) => (
                 <li key={link.name}>
                   <a

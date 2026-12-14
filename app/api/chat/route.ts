@@ -10,6 +10,14 @@ interface Rule {
 
 const RULES: Rule[] = [
   {
+    keywords: ["shopify", "ecommerce", "e-commerce", "online store", "shopify store"],
+    response: "We build and redesign Shopify stores for online sales and quote enquiries. Compare Bintelsoor and I Best FZE at /services/shopify-development or tell us about your products at /contact.",
+  },
+  {
+    keywords: ["reels", "product reel", "instagram reels", "al aiman"],
+    response: "We create product reels and brand content. Explore the Al Aiman Sanitary project at /work/al-aiman-sanitary or send a brief at /contact.",
+  },
+  {
     keywords: ["hostinger", "hosting", "coupon", "referral", "mustafa0203", "domain"],
     response: "NDD.Studio is a Hostinger Partner. Explore hosting here:\nhttps://www.hostinger.com/in?REFERRALCODE=Mustafa0203\n\nCoupon code: MUSTAFA0203\nEligibility and any discount are confirmed by Hostinger at checkout. We may earn a commission through this referral link.\n\nNeed help planning your website? Tell us what you want to build, or visit /contact.",
   },

@@ -16,11 +16,11 @@ const SUGGESTIONS = [
 ];
 
 function MessageContent({ content }: { content: string }) {
-  const parts = content.split(/(https:\/\/[^\s]+|hello@nddstudio\.in|\/(?:contact|about|work|services)\b)/g);
+  const parts = content.split(/(https:\/\/[^\s]+|hello@nddstudio\.in|\/(?:contact|about|work|services)(?:\/[a-z0-9-]+)?\b)/g);
   return <>{parts.map((part, index) => {
     const isExternal = part.startsWith("https://");
     const isEmail = part === "hello@nddstudio.in";
-    if (!isExternal && !isEmail && !/^\/(contact|about|work|services)$/.test(part)) return part;
+    if (!isExternal && !isEmail && !/^\/(contact|about|work|services)(?:\/[a-z0-9-]+)?$/.test(part)) return part;
     const sponsored = part.startsWith("https://www.hostinger.com/");
     return <a key={index} href={isEmail ? `mailto:${part}` : part} target={isExternal ? "_blank" : undefined} rel={isExternal ? `${sponsored ? "sponsored " : ""}noopener noreferrer` : undefined} className="underline underline-offset-2 break-words font-medium">{part}</a>;
   })}</>;

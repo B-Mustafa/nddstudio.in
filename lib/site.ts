@@ -1,3 +1,4 @@
+import { projectImage, type Project } from "@/data/projects";
 import type { Metadata } from "next";
 
 export const origin = "https://www.nddstudio.in";
@@ -13,9 +14,13 @@ export const pages = {
     title: "Web Design, App Development & SEO Services | NDD Studio",
     description: "Compare NDD Studio’s website, app, SEO, UI/UX, branding and digital marketing services. See starting prices in rupees, project timelines and what’s included.",
   },
+  "/services/shopify-development": {
+    title: "Shopify Store Development in Godhra, Gujarat | NDD Studio",
+    description: "Plan a Shopify store or redesign with NDD Studio in Godhra. Compare two real projects, from a Kuwait clothing store to a UAE supplier’s product catalogue.",
+  },
   "/work": {
-    title: "Website, Shopify & App Portfolio | NDD Studio",
-    description: "Explore our work for Godhra Jamaat, Bintelsoor and I Best FZE, from a community website in Gujarat to Shopify stores in Kuwait and the UAE.",
+    title: "Shopify, Website, App & Brand Case Studies | NDD Studio",
+    description: "Explore Shopify stores for Bintelsoor and I Best FZE, brand reels for Al Aiman Sanitary, and web apps built by NDD Studio in Godhra.",
   },
   "/about": {
     title: "About NDD Studio | Digital Studio in Godhra, Gujarat",
@@ -27,14 +32,16 @@ export const pages = {
   },
 };
 
-export function pageMetadata(path: string, { title, description }: { title: string; description: string }): Metadata {
+export function pageMetadata(path: string, { title, description }: { title: string; description: string }, project?: Project): Metadata {
   const url = new URL(path, origin).href;
-  const image = { url: `${origin}/logo.png`, width: 512, height: 512, alt: siteName };
+  const image = project
+    ? { url: origin + projectImage(project), width: project.width, height: project.height, alt: project.alt }
+    : { url: `${origin}/logo.png`, width: 512, height: 512, alt: siteName };
   return {
     title,
     description,
     alternates: { canonical: url },
     openGraph: { type: "website", siteName, locale: "en_IN", url, title, description, images: [image] },
-    twitter: { card: "summary", title, description, images: [image] },
+    twitter: { card: project ? "summary_large_image" : "summary", title, description, images: [image] },
   };
 }

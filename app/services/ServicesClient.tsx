@@ -305,6 +305,9 @@ export default function ServicesClient() {
                   </Link>
                 ))}
               </div>
+              <Link href="/services/shopify-development" className="mt-8 inline-block text-sm text-[var(--orange-light)] hover:underline">
+                Planning an online store? Explore Shopify development →
+              </Link>
             </div>
           </section>
 
