@@ -63,6 +63,9 @@ export default function WorkClient() {
               aria-label={`Preview ${project.name}`} aria-haspopup="dialog"
               onClick={() => { setIndex(i); dialog.current?.showModal(); }}>
               <ProjectCover project={project} priority={i < 2} />
+              {project === projects[0] && (
+                <span className="absolute left-3 top-3 rounded-full bg-[#111] px-3 py-1.5 text-xs font-medium text-white shadow-sm">Latest project</span>
+              )}
               <span className="absolute bottom-3 right-3 rounded-full w-10 h-10 grid place-items-center bg-[#111] text-white shadow-md transition-colors group-hover:bg-orange">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />

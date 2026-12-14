@@ -31,7 +31,7 @@ export default function WorkPage() {
               Selected<br /><span className="text-accent">work.</span>
             </h1>
             <p className="max-w-sm text-fg-sec leading-relaxed">
-              Explore Shopify stores, web apps and brand projects from Godhra to the Gulf. Open a preview or read the story behind each project.
+              Explore Shopify stores, WooCommerce catalogues, web apps and brand projects from Godhra to the Gulf. Open a preview or read the story behind each project.
             </p>
           </div>
           <WorkClient />

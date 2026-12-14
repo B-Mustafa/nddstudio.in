@@ -14,7 +14,7 @@ const html = path => read((path === "/" ? "index" : path.slice(1)) + ".html").re
 test("the sitemap contains unique, crawlable, self-canonical pages", () => {
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(paths.includes("/services/shopify-development"));
-  assert.ok(cases.length >= 6);
+  assert.ok(cases.length >= 7);
   const titles = new Set();
   for (const url of urls) {
     const u = new URL(url);
@@ -46,6 +46,14 @@ test("project links and local screenshots are present before hydration", () => {
     assert.match(story, /BreadcrumbList/);
     assert.match(story, /CreativeWork/);
   }
+});
+
+test("SMB has a catalogue case study and the Shopify page only features Shopify stores", () => {
+  assert.ok(cases.includes("/work/smbbmt"));
+  assert.match(html("/work/smbbmt"), /href="https:\/\/smbbmt\.ae\/"/);
+  assert.match(html("/work/smbbmt"), /WooCommerce/);
+  assert.match(html("/work"), /Latest project/);
+  assert.doesNotMatch(html("/services/shopify-development"), /href="\/work\/smbbmt"/);
 });
 
 test("local review examples and staging links stay off public pages", () => {

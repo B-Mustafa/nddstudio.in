@@ -20,7 +20,7 @@ export const pages = {
   },
   "/work": {
     title: "Shopify, Website, App & Brand Case Studies | NDD Studio",
-    description: "Explore Shopify stores for Bintelsoor and I Best FZE, brand reels for Al Aiman Sanitary, and web apps built by NDD Studio in Godhra.",
+    description: "Explore SMB’s WooCommerce catalogue in Dubai, Shopify stores for Bintelsoor and I Best FZE, and Al Aiman Sanitary’s product reels by NDD Studio.",
   },
   "/about": {
     title: "About NDD Studio | Digital Studio in Godhra, Gujarat",

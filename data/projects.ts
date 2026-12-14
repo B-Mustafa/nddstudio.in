@@ -21,7 +21,18 @@ export type Project = {
   tint: string;
 };
 
+// The first project is featured as the latest on the Work page.
 export const projects: Project[] = [
+  {
+    slug: "smbbmt", name: "SMB Building Materials Trading", location: "Dubai, UAE", year: "2026",
+    categories: ["Web"], services: ["web", "design"],
+    scope: ["WooCommerce", "WordPress", "B2B catalogue"],
+    title: "A product catalogue for trade buyers in Dubai",
+    summary: "We built a WooCommerce catalogue for SMB in Dubai. Buyers can compare fittings and fasteners, check specifications and request a quote by WhatsApp or email.",
+    url: "https://smbbmt.ae/",
+    alt: "SMB Building Materials Trading homepage showing corner brackets and steel plates, with a link to the product catalogue",
+    width: 1864, height: 893, tint: "#9eafb5",
+  },
   {
     slug: "bintelsoor", name: "Bintelsoor", location: "Kuwait", year: "2025",
     categories: ["Shopify", "Web"], services: ["web", "design", "seo"],

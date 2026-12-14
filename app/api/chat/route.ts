@@ -10,6 +10,10 @@ interface Rule {
 
 const RULES: Rule[] = [
   {
+    keywords: ["smbbmt", "smb building", "woocommerce", "woo commerce", "b2b catalogue", "b2b catalog"],
+    response: "Our latest WooCommerce catalogue for SMB Building Materials Trading in Dubai lets buyers check specifications and enquire by WhatsApp or email. See /work/smbbmt or tell us about your catalogue at /contact.",
+  },
+  {
     keywords: ["shopify", "ecommerce", "e-commerce", "online store", "shopify store"],
     response: "We build and redesign Shopify stores for online sales and quote enquiries. Compare Bintelsoor and I Best FZE at /services/shopify-development or tell us about your products at /contact.",
   },

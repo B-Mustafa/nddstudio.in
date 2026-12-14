@@ -1,5 +1,10 @@
 // Keep long-form copy on the server. The gallery only needs the project summaries.
 export const stories = {
+  smbbmt: [
+    ["Buying by specification", "SMB Building Materials Trading LLC supplies furniture fittings, fasteners and building materials from Deira, Dubai. A buyer sourcing hardware for a fit-out might need a particular finish, size and quantity. Before asking the sales team for a price, they need to identify the right part."],
+    ["From a category to a part", "We organised the WordPress catalogue around the product families that SMB supplies. Product cards lead to individual WooCommerce pages. For example, a buyer looking for a slatwall hook can open the SAIF chrome hook, check its photograph and read the specification table. A downloadable catalogue gives buyers another way to review the range."],
+    ["A quote request on the product page", "The next step is a conversation with SMB. We put WhatsApp and email options alongside the product details. The email draft includes the product name and prompts the buyer to add the SKU and quantity. That gives the sales team a specific item to quote and lets buyers use the channel they prefer."],
+  ],
   bintelsoor: [
     ["The shopping question", "A parent looking for winter pyjamas for a daughter already knows two things about the purchase. The store needs to let them use both clues without searching through the entire catalogue. Bintelsoor also sells baby essentials and adult clothing, so a single seasonal banner can only cover part of the range."],
     ["Two ways into a collection", "We used the main menu to group products by who they’re for. Within Girls, a shopper can go straight to Winter Wear or choose a garment such as a frock. A separate Baby menu includes rompers and sleepsuits. Seasonal photography gives someone browsing the homepage another way to discover a collection."],

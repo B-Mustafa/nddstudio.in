@@ -63,15 +63,15 @@ export default function Testimonials() {
             {demo ? "Review preview" : hasReviews ? (
               <>Their projects.<br /><span style={{ color: "var(--fg-secondary)" }}>Their words.</span></>
             ) : (
-              <>Stores and brand<br /><span style={{ color: "var(--fg-secondary)" }}>projects.</span></>
+              <>Stores, catalogues<br /><span style={{ color: "var(--fg-secondary)" }}>and brand projects.</span></>
             )}
           </h2>
         </div>
 
         {!hasReviews ? (
           <>
-            <div className="grid md:grid-cols-3 gap-8">
-              {projects.slice(0, 3).map(p => (
+            <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
+              {projects.slice(0, 4).map(p => (
                 <Link key={p.slug} href={projectPath(p)} className="group">
                   <ProjectCover project={p} />
                   <h3 className="font-syne text-lg font-bold mt-5 group-hover:text-accent">{p.name} →</h3>
