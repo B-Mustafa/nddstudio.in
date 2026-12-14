@@ -11,7 +11,7 @@ interface Rule {
 const RULES: Rule[] = [
   {
     keywords: ["smbbmt", "smb building", "woocommerce", "woo commerce", "b2b catalogue", "b2b catalog"],
-    response: "Our latest WooCommerce catalogue for SMB Building Materials Trading in Dubai lets buyers check specifications and enquire by WhatsApp or email. See /work/smbbmt or tell us about your catalogue at /contact.",
+    response: "Our latest WooCommerce catalogue for SMB Building Materials Trading in Dubai lets buyers check specifications and enquire by WhatsApp or email. See /work/smbbmt or plan your catalogue at /services/woocommerce-catalogue.",
   },
   {
     keywords: ["shopify", "ecommerce", "e-commerce", "online store", "shopify store"],
@@ -19,7 +19,7 @@ const RULES: Rule[] = [
   },
   {
     keywords: ["reels", "product reel", "instagram reels", "al aiman"],
-    response: "We create product reels and brand content. Explore the Al Aiman Sanitary project at /work/al-aiman-sanitary or send a brief at /contact.",
+    response: "We create product reels and brand content. Explore the Al Aiman Sanitary project at /work/al-aiman-sanitary or plan your shoot at /services/product-reels.",
   },
   {
     keywords: ["hostinger", "hosting", "coupon", "referral", "mustafa0203", "domain"],

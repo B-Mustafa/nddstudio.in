@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { specialtyList } from "@/data/specialties";
 import { serviceLinks } from "@/data/service-links";
 import Logo from "./Logo";
 import HostingerPartner from "./HostingerPartner";
@@ -87,7 +88,9 @@ export default function Footer() {
           <div className="footer-col">
             <div className="text-[9px] font-medium tracking-[0.14em] uppercase mb-4" style={{ color: "var(--fg-faint)" }}>Services</div>
             <ul className="flex flex-col gap-2.5">
-              <li><a href="/services/shopify-development" className="text-xs text-fg-sec hover:text-fg">Shopify development</a></li>
+              {specialtyList.map(({ path, label }) => (
+                <li key={path}><a href={path} className="text-xs text-fg-sec hover:text-fg">{label}</a></li>
+              ))}
               {Object.values(serviceLinks).map((link) => (
                 <li key={link.name}>
                   <a

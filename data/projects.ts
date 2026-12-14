@@ -1,3 +1,4 @@
+import type { Specialty } from "./specialties";
 import type { stories } from "./case-studies";
 import type { ServiceId } from "./service-links";
 
@@ -16,6 +17,7 @@ export type Project = {
   url?: string;
   status?: string;
   latest?: boolean;
+  specialty?: Specialty;
   alt: string;
   width: number;
   height: number;
@@ -25,7 +27,7 @@ export type Project = {
 // Keep the current projects together at the top of the gallery.
 export const projects: Project[] = [
   {
-    slug: "smbbmt", name: "SMB Building Materials Trading", location: "Dubai, UAE", year: "2026", latest: true,
+    slug: "smbbmt", specialty: "catalogue", name: "SMB Building Materials Trading", location: "Dubai, UAE", year: "2026", latest: true,
     categories: ["Web"], services: ["web", "design"],
     scope: ["WooCommerce", "WordPress", "B2B catalogue"],
     title: "A product catalogue for trade buyers in Dubai",
@@ -35,7 +37,7 @@ export const projects: Project[] = [
     width: 1864, height: 893, tint: "#9eafb5",
   },
   {
-    slug: "al-aiman-sanitary", name: "Al Aiman Sanitary", location: "Godhra, Gujarat", year: "2026", latest: true,
+    slug: "al-aiman-sanitary", specialty: "reels", name: "Al Aiman Sanitary", location: "Godhra, Gujarat", year: "2026", latest: true,
     categories: ["Brand", "Web"], services: ["marketing", "brand", "web"],
     scope: ["Product reels", "Brand content", "Website design"],
     title: "Product reels and a sanitaryware catalogue for Al Aiman",
@@ -45,7 +47,7 @@ export const projects: Project[] = [
     width: 1849, height: 886, tint: "#cab995",
   },
   {
-    slug: "bintelsoor", name: "Bintelsoor", location: "Kuwait", year: "2025",
+    slug: "bintelsoor", specialty: "shopify", name: "Bintelsoor", location: "Kuwait", year: "2025",
     categories: ["Shopify", "Web"], services: ["web", "design", "seo"],
     scope: ["Shopify", "Mobile shopping", "Collection SEO"],
     title: "A Shopify store for children’s clothing in Kuwait",
@@ -55,7 +57,7 @@ export const projects: Project[] = [
     width: 1849, height: 941, tint: "#dfbaa9",
   },
   {
-    slug: "i-best-fze", name: "I Best FZE", location: "UAE", year: "2025",
+    slug: "i-best-fze", specialty: "shopify", name: "I Best FZE", location: "UAE", year: "2025",
     categories: ["Shopify", "Web"], services: ["web", "design"],
     scope: ["Shopify", "B2B catalogue", "Quote enquiries"],
     title: "A Shopify catalogue for warehouse shelving in the UAE",

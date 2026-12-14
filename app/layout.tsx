@@ -12,14 +12,14 @@ import { Analytics } from "@vercel/analytics/next"
 
 const syne = Syne({
   subsets: ["latin"],
-  weight: ["700", "800"],
+  weight: "variable",
   variable: "--font-syne",
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: "variable",
   variable: "--font-dm-sans",
   display: "swap",
 });

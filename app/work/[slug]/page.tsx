@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ProjectCover from "@/components/ProjectCover";
 import { StructuredData } from "@/components/StructuredData";
+import { specialties } from "@/data/specialties";
 import { stories } from "@/data/case-studies";
 import { projects, projectPath, projectImage } from "@/data/projects";
 import { serviceLinks, servicePath } from "@/data/service-links";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CaseStudy({ params }: Props) {
   const p = await getProject(params);
   const url = origin + projectPath(p);
+  const specialty = p.specialty && specialties[p.specialty];
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <>
@@ -84,7 +86,7 @@ export default async function CaseStudy({ params }: Props) {
               <section className="pt-8 border-t border-theme">
                 <h3 className="font-syne font-bold text-lg mb-4">Related services</h3>
                 <div className="flex gap-4 flex-wrap text-sm text-[var(--orange-light)]">
-                  {p.categories.includes("Shopify") && <Link href="/services/shopify-development" className="hover:underline">Shopify development →</Link>}
+                  {specialty && <Link href={specialty.path} className="hover:underline">{specialty.label} →</Link>}
                   {p.services.map(id => <Link key={id} href={servicePath(id)} className="hover:underline">{serviceLinks[id].name} →</Link>)}
                 </div>
               </section>

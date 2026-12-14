@@ -133,8 +133,11 @@ export default function Hero() {
 
         {/* Sub */}
         <p className="hero-sub max-w-lg mx-auto text-[15px] lg:text-[17px] leading-relaxed font-light mb-10" style={{ color: "var(--fg-secondary)" }}>
-          NDD Studio is a web design and SEO agency in Godhra, Gujarat.
-          We build business websites, Shopify stores and apps for clients in India and abroad.
+          NDD Studio is a web design and SEO agency in Godhra, Gujarat. We build{" "}
+          <a className="underline decoration-orange underline-offset-4" href="/services/web-design-development">business websites</a>,{" "}
+          <a className="underline decoration-orange underline-offset-4" href="/services/shopify-development">Shopify stores</a> and{" "}
+          <a className="underline decoration-orange underline-offset-4" href="/services/woocommerce-catalogue">WooCommerce catalogues</a>{" "}
+          for clients in India and the Gulf.
         </p>
 
         {/* CTAs */}

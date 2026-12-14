@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { StructuredData } from "@/components/StructuredData";
 import { projects, projectPath } from "@/data/projects";
+import { specialties } from "@/data/specialties";
 import { guides } from "@/data/service-guides";
 import { serviceLinks, servicePath } from "@/data/service-links";
 import { services } from "@/data/services";
@@ -35,6 +36,8 @@ export default async function ServicePage({ params }: Props) {
   const { id, icon, number, startingAt, timeline, deliverables, process } = service;
   const { name } = serviceLinks[id];
   const guide = guides[id];
+  const related = id === "web" ? [specialties.catalogue, specialties.shopify]
+    : id === "marketing" || id === "brand" ? [specialties.reels] : [];
   const url = origin + servicePath(id);
   const heading = "font-syne font-extrabold text-2xl md:text-3xl tracking-tight text-balance";
   const label = "text-xs font-medium tracking-[0.14em] uppercase text-[var(--orange-light)]";
@@ -129,9 +132,9 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </section>
           <section className="pt-12">
-            <h2 className={heading}>Related projects</h2>
+            <h2 className={heading}>{related.length ? "Related services and projects" : "Related projects"}</h2>
             <div className="mt-5 flex gap-5 flex-wrap text-sm">
-              {id === "web" && <Link className="text-[var(--orange-light)] hover:underline" href="/services/shopify-development">Shopify development →</Link>}
+              {related.map(({ path, label }) => <Link className="text-[var(--orange-light)] hover:underline" key={path} href={path}>{label} →</Link>)}
               {projects.filter(p => p.services.includes(id)).slice(0, 3).map(p => (
                 <Link key={p.slug} href={projectPath(p)} className="hover:underline">{p.name} →</Link>
               ))}

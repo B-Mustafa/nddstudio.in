@@ -83,6 +83,7 @@ export default function ShopifyPage() {
             <h2 className="font-syne font-bold text-3xl tracking-tight">Planning your store</h2>
             <p className="mt-5 text-fg-sec max-w-sm">Share an existing store link or one sample product, the market you sell in and your target launch date.</p>
             <Link href="/contact?service=shopify" className="mt-5 inline-block text-[var(--orange-light)] hover:underline">Request a Shopify quote →</Link>
+            <p className="mt-5 text-fg-sec max-w-sm">Only taking quote requests? Compare a <Link className="underline decoration-orange underline-offset-4" href="/services/woocommerce-catalogue">WooCommerce product catalogue</Link>.</p>
           </div>
           <div>
             {questions.map(([q,a]) => (

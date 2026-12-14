@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { specialtyList } from "@/data/specialties";
 import { services } from "@/data/services";
 import { servicePath, type ServiceId } from "@/data/service-links";
 import Link from "next/link";
@@ -305,9 +306,11 @@ export default function ServicesClient() {
                   </Link>
                 ))}
               </div>
-              <Link href="/services/shopify-development" className="mt-8 inline-block text-sm text-[var(--orange-light)] hover:underline">
-                Planning an online store? Explore Shopify development →
-              </Link>
+              <nav aria-label="Product and retail services" className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-sm">
+                {specialtyList.map(({ path, label }) => (
+                  <Link key={path} href={path} className="underline decoration-orange underline-offset-4">{label}</Link>
+                ))}
+              </nav>
             </div>
           </section>
 

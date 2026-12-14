@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { specialties } from "@/data/specialties";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
@@ -16,10 +17,9 @@ interface FormData {
   service: string; budget: string; message: string;
 }
 
-const shopify = "Shopify store or redesign";
 const services = [
-  "SEO & Search", "Website Design & Dev", shopify, "App Development",
-  "UI / UX Design", "Brand & Graphic Design", "Product reels", "Digital Marketing",
+  "SEO & Search", "Website Design & Dev", specialties.shopify.option, specialties.catalogue.option, "App Development",
+  "UI / UX Design", "Brand & Graphic Design", specialties.reels.option, "Digital Marketing",
   "Multiple services / not sure yet",
 ];
 const budgets = [
@@ -83,8 +83,10 @@ export default function ContactClient() {
   };
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("service") === "shopify") {
-      setFormData(current => current.service ? current : { ...current, service: shopify });
+    const requested = new URLSearchParams(window.location.search).get("service");
+    const match = Object.entries(specialties).find(([key]) => key === requested);
+    if (match) {
+      setFormData(current => current.service ? current : { ...current, service: match[1].option });
     }
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.1 });
