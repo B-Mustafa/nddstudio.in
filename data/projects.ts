@@ -2,7 +2,7 @@ import type { Specialty } from "./specialties";
 import type { stories } from "./case-studies";
 import type { ServiceId } from "./service-links";
 
-export const filters = ["All", "Shopify", "Web", "Brand", "App"] as const;
+export const filters = ["All", "Web", "Brand", "App"] as const;
 export type Filter = (typeof filters)[number];
 export type Project = {
   slug: keyof typeof stories;
@@ -45,26 +45,6 @@ export const projects: Project[] = [
     status: "Website in progress",
     alt: "Al Aiman Sanitary website design in progress with a basin, tap and product browsing options",
     width: 1849, height: 886, tint: "#cab995",
-  },
-  {
-    slug: "bintelsoor", specialty: "shopify", name: "Bintelsoor", location: "Kuwait", year: "2025",
-    categories: ["Shopify", "Web"], services: ["web", "design", "seo"],
-    scope: ["Shopify", "Mobile shopping", "Collection SEO"],
-    title: "A Shopify store for children’s clothing in Kuwait",
-    summary: "We organised Bintelsoor’s Shopify store by age, season and garment type so parents can go straight to the clothes they need.",
-    url: "https://bintelsoor.com/",
-    alt: "Bintelsoor’s Kuwait storefront with a winter pyjama collection and separate shopping menus for boys, girls and babies",
-    width: 1849, height: 941, tint: "#dfbaa9",
-  },
-  {
-    slug: "i-best-fze", specialty: "shopify", name: "I Best FZE", location: "UAE", year: "2025",
-    categories: ["Shopify", "Web"], services: ["web", "design"],
-    scope: ["Shopify", "B2B catalogue", "Quote enquiries"],
-    title: "A Shopify catalogue for warehouse shelving in the UAE",
-    summary: "I Best FZE sells ready-made shelving and designs custom storage systems. We gave each buyer a clear starting point on the homepage.",
-    url: "https://www.ibestfze.com/",
-    alt: "I Best FZE Shopify homepage with separate choices to shop for shelving or request a site visit for an industrial installation",
-    width: 1849, height: 941, tint: "#95a5c4",
   },
   {
     slug: "godhra-jamaat", name: "Godhra Jamaat", location: "Godhra, Gujarat", year: "2024",

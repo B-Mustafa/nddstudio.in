@@ -16,7 +16,7 @@ export const pages = {
   },
   "/services/shopify-development": {
     title: "Shopify Store Development in Godhra, Gujarat | NDD Studio",
-    description: "Plan a Shopify store or redesign with NDD Studio in Godhra. Compare two real projects, from a Kuwait clothing store to a UAE supplier’s product catalogue.",
+    description: "Plan a Shopify store or redesign with NDD Studio in Godhra. Get help with collections, mobile layouts, product variants, checkout and quote requests.",
   },
   "/services/woocommerce-catalogue": {
     title: "WooCommerce Catalogue Websites for Suppliers | NDD Studio",
@@ -27,8 +27,8 @@ export const pages = {
     description: "Plan Instagram Reels for a showroom or retail brand in Godhra. See how NDD Studio connects product demos and close-ups to catalogue visits and enquiries.",
   },
   "/work": {
-    title: "Shopify, Website, App & Brand Case Studies | NDD Studio",
-    description: "Explore SMB’s WooCommerce catalogue in Dubai, Shopify stores for Bintelsoor and I Best FZE, and Al Aiman Sanitary’s product reels by NDD Studio.",
+    title: "Website, App & Brand Case Studies | NDD Studio",
+    description: "Explore NDD Studio’s work, from SMB’s WooCommerce catalogue in Dubai to Al Aiman Sanitary’s product reels and the Godhra Jamaat community portal.",
   },
   "/about": {
     title: "About NDD Studio | Digital Studio in Godhra, Gujarat",

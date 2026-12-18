@@ -17,7 +17,7 @@ export default function CataloguePage() {
     questions={[
       ["Can I use WooCommerce without a cart or checkout?", "Yes. For a quote-only catalogue, we remove purchase actions and keep the product pages, categories and filters. Buyers can contact sales directly from the product they are viewing."],
       ["Can you work from an Excel file or PDF?", "A spreadsheet with one row per product and matching photo filenames is ideal. If you have a PDF, send a representative section so we can estimate the work needed to extract and check the specifications."],
-      ["What if we also sell standard products online?", "Separate items with fixed prices from those that need a quote. We can scope a mixed store and map which items go to checkout. The I Best FZE project in our Shopify portfolio shows both paths."],
+      ["What if we also sell standard products online?", "Separate items with fixed prices from those that need a quote. We can scope a mixed store and map which items go to checkout."],
       ["What affects the cost?", "The number of product families, variants, languages, filters and the condition of your product data matter. A clean list of 500 similar parts may take less preparation than 50 products with different tables."],
     ]}
     brief="Send a few sample products, your approximate catalogue size, a current website or PDF link and the details you need in each enquiry. Tell us whether prices should be visible."

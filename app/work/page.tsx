@@ -31,7 +31,7 @@ export default function WorkPage() {
               Selected<br /><span className="text-accent">work.</span>
             </h1>
             <p className="max-w-sm text-fg-sec leading-relaxed">
-              Explore Shopify stores, WooCommerce catalogues, web apps and{" "}
+              Explore websites, WooCommerce catalogues, web apps and{" "}
               <Link href="/services/product-reels" className="underline decoration-orange underline-offset-4">product reels</Link>{" "}
               from Godhra to the Gulf. See how each project works.
             </p>

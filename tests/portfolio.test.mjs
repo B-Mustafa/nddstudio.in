@@ -14,7 +14,9 @@ const html = path => read((path === "/" ? "index" : path.slice(1)) + ".html").re
 test("the sitemap contains unique, crawlable, self-canonical pages", () => {
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(paths.includes("/services/shopify-development"));
-  assert.ok(cases.length >= 7);
+  for (const slug of ["smbbmt", "al-aiman-sanitary", "godhra-jamaat", "saifee-homeopathy", "digital-bareeq"]) {
+    assert.ok(cases.includes("/work/" + slug), slug);
+  }
   const titles = new Set();
   for (const url of urls) {
     const u = new URL(url);
@@ -35,8 +37,8 @@ test("project links and local screenshots are present before hydration", () => {
   assert.doesNotMatch(work, /<iframe\b/);
   assert.match(work, /Website in progress/);
   assert.match(work, /Al Aiman Sanitary/);
-  assert.match(work, /https:\/\/bintelsoor.com\//);
-  assert.match(work, /https:\/\/www.ibestfze.com\//);
+  assert.match(work, /href="https:\/\/smbbmt\.ae\/"/);
+  assert.doesNotMatch(work, />Shopify<\/button>/);
   for (const path of cases) {
     assert.ok(work.includes('href="' + path + '"'), path);
     assert.ok(work.includes('src="' + path + '.webp"'), path);
@@ -48,7 +50,20 @@ test("project links and local screenshots are present before hydration", () => {
   }
 });
 
-test("SMB has a catalogue case study and the Shopify page only features Shopify stores", () => {
+test("retired client work is absent from pages, previews, search data and chatbot replies", () => {
+  const retired = /bintelsoor|i[ -]?best[ -]?fze/i;
+  assert.doesNotMatch(sitemap, retired);
+  for (const path of paths) {
+    assert.doesNotMatch(read((path === "/" ? "index" : path.slice(1)) + ".html"), retired, path);
+  }
+  assert.doesNotMatch(readFileSync("app/api/chat/route.ts", "utf8"), retired);
+  for (const slug of ["bintelsoor", "i-best-fze"]) {
+    assert.ok(!existsSync("public/work/" + slug + ".webp"));
+    assert.ok(!existsSync(".next/server/app/work/" + slug + ".html"));
+  }
+});
+
+test("SMB has a catalogue case study and stays separate from the Shopify service", () => {
   assert.ok(cases.includes("/work/smbbmt"));
   assert.match(html("/work/smbbmt"), /href="https:\/\/smbbmt\.ae\/"/);
   assert.match(html("/work/smbbmt"), /WooCommerce/);

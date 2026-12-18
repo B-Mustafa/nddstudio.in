@@ -29,16 +29,20 @@ test("public pages are reachable from the homepage without JavaScript", () => {
 for (const [slug, note, key, label] of [
   ["woocommerce-catalogue", "smbbmt", "catalogue", "WooCommerce product catalogue"],
   ["product-reels", "al-aiman-sanitary", "reels", "Product reels"],
-  ["shopify-development", "bintelsoor", "shopify", "Shopify store or redesign"],
+  ["shopify-development", null, "shopify", "Shopify store or redesign"],
 ]) {
-  test(slug + " has a relevant example, reciprocal links, structured data and a quote path", () => {
+  test(slug + " has valid service links, structured data and a quote path", () => {
     const path = "/services/" + slug;
-    const work = "/work/" + note;
     const page = pages.get(path);
     const main = markup => markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     assert.ok(main(pages.get("/services")).includes('href="' + path + '"'));
-    assert.ok(main(pages.get(work)).includes('href="' + path + '"'));
-    assert.ok(main(page).includes('href="' + work + '"'));
+    if (note) {
+      const work = "/work/" + note;
+      assert.ok(main(pages.get(work)).includes('href="' + path + '"'));
+      assert.ok(main(page).includes('href="' + work + '"'));
+    } else {
+      assert.doesNotMatch(main(page), /Two different buying journeys|Read case study/);
+    }
     assert.ok(main(page).includes('href="/contact?service=' + key + '"'));
     assert.ok(pages.get("/contact").includes('value="' + label + '"'));
     const graph = [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]

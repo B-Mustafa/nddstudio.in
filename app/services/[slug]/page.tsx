@@ -38,6 +38,7 @@ export default async function ServicePage({ params }: Props) {
   const guide = guides[id];
   const related = id === "web" ? [specialties.catalogue, specialties.shopify]
     : id === "marketing" || id === "brand" ? [specialties.reels] : [];
+  const examples = projects.filter(p => p.services.includes(id)).slice(0, 3);
   const url = origin + servicePath(id);
   const heading = "font-syne font-extrabold text-2xl md:text-3xl tracking-tight text-balance";
   const label = "text-xs font-medium tracking-[0.14em] uppercase text-[var(--orange-light)]";
@@ -131,15 +132,17 @@ export default async function ServicePage({ params }: Props) {
               <Link href="/contact" className="inline-block mt-6 text-[var(--orange-light)] hover:underline">Share your project brief →</Link>
             </div>
           </section>
-          <section className="pt-12">
-            <h2 className={heading}>{related.length ? "Related services and projects" : "Related projects"}</h2>
-            <div className="mt-5 flex gap-5 flex-wrap text-sm">
-              {related.map(({ path, label }) => <Link className="text-[var(--orange-light)] hover:underline" key={path} href={path}>{label} →</Link>)}
-              {projects.filter(p => p.services.includes(id)).slice(0, 3).map(p => (
-                <Link key={p.slug} href={projectPath(p)} className="hover:underline">{p.name} →</Link>
-              ))}
-            </div>
-          </section>
+          {(related.length > 0 || examples.length > 0) && (
+            <section className="pt-12">
+              <h2 className={heading}>{related.length ? "Related services and projects" : "Related projects"}</h2>
+              <div className="mt-5 flex gap-5 flex-wrap text-sm">
+                {related.map(({ path, label }) => <Link className="text-[var(--orange-light)] hover:underline" key={path} href={path}>{label} →</Link>)}
+                {examples.map(p => (
+                  <Link key={p.slug} href={projectPath(p)} className="hover:underline">{p.name} →</Link>
+                ))}
+              </div>
+            </section>
+          )}
           <div className="py-12 flex flex-wrap gap-4 justify-between">
             <Link className="hover:underline" href="/services">← All services</Link>
             <Link className="hover:underline" href={servicePath(guide.related)}>{serviceLinks[guide.related].name} →</Link>

@@ -2,20 +2,17 @@ import Link from "next/link";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import ProjectCover from "@/components/ProjectCover";
 import { StructuredData } from "@/components/StructuredData";
-import { projects, projectPath } from "@/data/projects";
 import { organizationId, origin, pageMetadata, pages } from "@/lib/site";
 
 const path = "/services/shopify-development";
-const stores = projects.filter(p => p.categories.includes("Shopify"));
-export const metadata = pageMetadata(path, pages[path], stores[0]);
+export const metadata = pageMetadata(path, pages[path]);
 
 const questions = [
   ["Can you redesign our existing Shopify store?", "Yes. Send the current URL, the collections or products that matter most and a short description of where customers get stuck. We can scope a targeted change to the theme, navigation or product pages before considering a larger rebuild."],
   ["What if some of our products need a quote?", "You can sell standard products through checkout and direct custom orders to an enquiry form. We plan which details the team needs for a quote, such as product, quantity and installation location."],
   ["What does a Shopify project cost?", "The quote depends on the number of collections, existing theme, catalogue migration and any custom features. Send a sample product and an approximate catalogue size for a project estimate. Shopify subscriptions and paid apps are separate costs to plan for."],
-  ["Do you work outside Godhra?", "Yes. Our studio is based in Godhra, Gujarat. We work remotely with businesses across India and have built Shopify storefronts for clients in Kuwait and the UAE."],
+  ["Do you work outside Godhra?", "Yes. Our studio is based in Godhra, Gujarat. We work remotely with businesses across India and the Gulf."],
 ];
 
 export default function ShopifyPage() {
@@ -50,20 +47,7 @@ export default function ShopifyPage() {
             <Link href="/contact?service=shopify" className="mt-6 inline-block font-medium text-sm bg-orange text-white rounded-lg px-6 py-3 hover:bg-orange-dark">Discuss my store →</Link>
           </div>
         </header>
-        <section className="border-y border-theme py-14">
-          <h2 className="font-syne font-bold text-3xl tracking-tight mb-8">Two different buying journeys</h2>
-          <div className="grid md:grid-cols-2 gap-10">
-            {stores.map(p => (
-              <Link key={p.slug} href={projectPath(p)} className="group">
-                <ProjectCover project={p} priority />
-                <h3 className="font-syne text-xl font-bold mt-6">{p.name} · {p.location}</h3>
-                <p className="mt-3 text-fg-sec leading-relaxed max-w-lg">{p.summary}</p>
-                <span className="inline-block mt-4 text-sm text-[var(--orange-light)] group-hover:underline">Read case study →</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section className="py-16">
+        <section className="border-t border-theme py-16">
           <h2 className="font-syne font-bold text-3xl mb-10">What we work on</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[

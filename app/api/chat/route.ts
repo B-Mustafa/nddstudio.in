@@ -15,7 +15,7 @@ const RULES: Rule[] = [
   },
   {
     keywords: ["shopify", "ecommerce", "e-commerce", "online store", "shopify store"],
-    response: "We build and redesign Shopify stores for online sales and quote enquiries. Compare Bintelsoor and I Best FZE at /services/shopify-development or tell us about your products at /contact.",
+    response: "We build and redesign Shopify stores for online sales and quote enquiries. Explore our services at /services/shopify-development or tell us about your products at /contact.",
   },
   {
     keywords: ["reels", "product reel", "instagram reels", "al aiman"],
@@ -91,7 +91,7 @@ const RULES: Rule[] = [
   },
   {
     keywords: ["work", "portfolio", "project", "case study", "example", "past work", "client"],
-    response: "We've built projects for clients in India, UAE, and Kuwait — including godhrajamaat.org, bintelsoor.com, ibestfze.com, and more. See them live → /work",
+    response: "Our work includes a community portal for Godhra Jamaat and a WooCommerce catalogue for SMB Building Materials Trading in Dubai. Explore our projects → /work",
   },
   {
     keywords: ["package", "bundle", "combo", "together", "multiple"],
