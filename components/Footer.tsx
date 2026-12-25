@@ -17,10 +17,12 @@ const studioLinks = [
   { name: "Contact", href: "/contact" },
 ];
 
-export default function Footer() {
+export default function Footer({ animate = true }: { animate?: boolean }) {
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!animate) return;
+
     const ctx = gsap.context(() => {
       gsap.from(".footer-col", {
         opacity: 0, y: 30, duration: 0.7,
@@ -31,7 +33,7 @@ export default function Footer() {
     }, footerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [animate]);
 
   return (
     <footer ref={footerRef} style={{ background: "var(--bg-primary)", borderTop: "1px solid var(--border)" }}>

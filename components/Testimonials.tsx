@@ -82,7 +82,7 @@ export default function Testimonials() {
                 </Link>
               ))}
             </div>
-            <Link href="/work" className="inline-flex mt-9 rounded-lg px-5 py-3 text-sm font-medium bg-[var(--orange-bg)] text-[var(--orange-light)] border border-[var(--orange-border)]">See all projects →</Link>
+            <Link href="/work" className="inline-flex mt-9 rounded-lg px-5 py-3 text-sm font-medium bg-orange text-white border border-orange hover:bg-orange-dark hover:border-orange-dark">See all projects →</Link>
           </>
         ) : (
         <div className="testi-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">

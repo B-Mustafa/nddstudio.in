@@ -39,7 +39,7 @@ export default function WorkPage() {
           <WorkClient />
         </div>
         <section className="bg-secondary border-t border-theme">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-8">
             <p className="text-xs uppercase tracking-[.14em] text-[var(--orange-light)]">Our process</p>
             <h2 className="font-syne font-extrabold text-3xl tracking-tight mt-4 mb-10">From brief to launch.</h2>
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -63,7 +63,7 @@ export default function WorkPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer animate={false} />
     </>
   );
 }

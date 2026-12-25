@@ -49,7 +49,7 @@ export default function WorkClient() {
         <div role="group" aria-label="Filter projects" className="flex gap-1 sm:gap-2 flex-wrap">
           {filters.map(f => (
             <button key={f} aria-pressed={filter === f} onClick={() => selectFilter(f)}
-              className={`px-3 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${filter === f ? "bg-[var(--fg-primary)] text-[var(--bg-primary)]" : "text-fg-sec hover:text-fg"}`}>
+              className={`px-3 sm:px-5 py-2.5 rounded-full border text-xs sm:text-sm font-medium transition-colors ${filter === f ? "border-transparent bg-[var(--fg-primary)] text-[var(--bg-primary)]" : "border-[var(--border-strong)] text-fg-sec hover:text-fg"}`}>
               {f}
             </button>
           ))}
@@ -83,7 +83,7 @@ export default function WorkClient() {
               </Link>
               {project.url ? (
                 <a href={project.url} target="_blank" rel="noopener noreferrer" className="pb-1 text-fg-sec hover:text-fg" aria-label={`Visit ${project.name} in a new tab`}>Visit site ↗</a>
-              ) : <span className="text-fg-sec text-xs">{project.status}</span>}
+              ) : <span className="rounded-full bg-secondary border border-md px-2.5 py-1 text-fg-sec text-xs">{project.status}</span>}
             </div>
           </article>
         ))}

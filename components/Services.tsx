@@ -121,8 +121,8 @@ export default function Services() {
                 {svc.desc}
               </p>
               <span
-                className="inline-block text-[9px] font-medium tracking-[0.12em] uppercase pb-px"
-                style={{ color: "var(--orange)", borderBottom: "1px solid var(--orange-border)" }}
+                className="inline-block text-[9px] font-bold text-fg [[data-theme=light]_&]:text-surface tracking-[0.12em] uppercase pb-px"
+                style={{ borderBottom: "1px solid var(--orange-border)" }}
               >
                 {svc.tag} →
               </span>

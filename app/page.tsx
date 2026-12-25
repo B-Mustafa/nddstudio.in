@@ -23,7 +23,7 @@ export default function Home() {
         <Process />
         <Testimonials />
         <CTASection />
-        <Footer />
+        <Footer animate={false} />
       </main>
     </>
   );

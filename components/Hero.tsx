@@ -151,8 +151,7 @@ export default function Hero() {
           </a>
           <a
             href="/services"
-            className="font-light text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.02]"
-            style={{ border: "1.5px solid var(--border-strong)", color: "var(--fg-primary)" }}
+            className="font-light text-[14px] px-7 py-3.5 rounded-lg border border-current text-fg [[data-theme=light]_&]:text-surface transition-all duration-200 hover:scale-[1.02]"
           >
             See our services
           </a>
@@ -182,9 +181,9 @@ export default function Hero() {
         </div>
 
         {/* Scroll indicator */}
-        <div className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="text-[9px] tracking-[0.2em] uppercase" style={{ color: "var(--fg-faintest)" }}>Scroll</span>
-          <div className="w-px h-8" style={{ background: "linear-gradient(to bottom, var(--fg-faint), transparent)" }} />
+        <div className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#666666] [[data-theme=dark]_&]:text-white/70">
+          <span className="text-[9px] tracking-[0.2em] uppercase">Scroll</span>
+          <div className="w-px h-8 bg-current" />
         </div>
       </div>
     </section>

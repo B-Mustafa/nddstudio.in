@@ -115,10 +115,7 @@ export default function Process() {
           </p>
           <a
             href="/contact"
-            className="flex-shrink-0 text-[12px] font-medium px-5 py-2.5 rounded-lg transition-all duration-200 hover:scale-[1.02]"
-            style={{ border: "1px solid var(--orange-border)", color: "var(--orange)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.borderColor = "var(--orange)")}
-            onMouseLeave={(e) => (e.currentTarget.style.borderColor = "var(--orange-border)")}
+            className="flex-shrink-0 text-[12px] font-medium px-5 py-2.5 rounded-lg bg-surface text-white border border-surface [[data-theme=dark]_&]:border-[var(--border-strong)] transition-all duration-200 hover:scale-[1.02]"
           >
             Start the process →
           </a>

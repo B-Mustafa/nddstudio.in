@@ -17,8 +17,8 @@ export default function CTASection() {
 
       tl.from(".cta-heading", { opacity: 0, y: 50, duration: 0.8, ease: "power3.out" })
         .from(".cta-sub", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, "-=0.4")
-        .from(".cta-btns", { opacity: 0, y: 20, duration: 0.6, ease: "power3.out" }, "-=0.3")
-        .from(".cta-contact-item", { opacity: 0, y: 12, stagger: 0.1, duration: 0.5, ease: "power2.out" }, "-=0.2");
+        .from(".cta-btns", { y: 20, duration: 0.6, ease: "power3.out" }, "-=0.3")
+        .from(".cta-contact-item", { y: 12, stagger: 0.1, duration: 0.5, ease: "power2.out" }, "-=0.2");
 
       // Watermark slow drift
       gsap.to(".cta-watermark", {
@@ -57,14 +57,13 @@ export default function CTASection() {
         <div className="cta-btns flex flex-col sm:flex-row gap-3 justify-center items-center">
           <a
             href="mailto:hello@nddstudio.in"
-            className="bg-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:bg-white/90 hover:scale-[1.03] active:scale-[0.97]"
-            style={{ color: "var(--orange)" }}
+            className="bg-surface text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
           >
             Start a project →
           </a>
           <a
             href="tel:+919106579181"
-            className="border border-white/40 text-white font-light text-[14px] px-7 py-3.5 rounded-lg hover:border-white/80 hover:scale-[1.02] transition-all duration-200"
+            className="bg-white text-surface font-medium text-[14px] px-7 py-3.5 rounded-lg hover:scale-[1.02] transition-all duration-200"
           >
             Call us
           </a>
