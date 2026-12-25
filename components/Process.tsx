@@ -66,7 +66,7 @@ export default function Process() {
           <p className="text-[10px] font-medium tracking-[0.16em] uppercase mb-3" style={{ color: "var(--orange)" }}>
             How it works
           </p>
-          <h2 className="font-syne font-extrabold text-[clamp(32px,5vw,52px)] leading-[1] tracking-tight" style={{ color: "var(--fg-primary)" }}>
+          <h2 className="font-syne font-extrabold text-[clamp(32px,5vw,52px)] max-[375px]:text-[8.5vw] leading-[1] tracking-tight" style={{ color: "var(--fg-primary)" }}>
             Simple.<br />Transparent.<br />
             <span style={{ color: "var(--fg-muted)" }}>Done.</span>
           </h2>

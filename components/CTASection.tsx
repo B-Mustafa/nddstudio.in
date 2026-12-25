@@ -47,7 +47,7 @@ export default function CTASection() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
-        <h2 className="cta-heading font-syne font-extrabold text-[clamp(36px,6vw,64px)] leading-[1] tracking-tight text-white mb-4">
+        <h2 className="cta-heading font-syne font-extrabold text-[clamp(36px,6vw,64px)] max-[380px]:text-[9.3vw] leading-[1] tracking-tight text-white mb-4">
           Ready to build<br />something great?
         </h2>
         <p className="cta-sub text-[14px] lg:text-[16px] text-white/70 font-light leading-relaxed max-w-md mx-auto mb-10">

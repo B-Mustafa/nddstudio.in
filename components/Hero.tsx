@@ -109,7 +109,7 @@ export default function Hero() {
         <div className="absolute top-2/3 left-0 right-0 h-px" style={{ background: "var(--border)" }} />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center py-24">
+      <div className="relative min-w-0 max-w-7xl mx-auto px-6 lg:px-8 text-center py-24">
         {/* Badge */}
         <div
           className="hero-badge inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-10"
@@ -123,10 +123,10 @@ export default function Hero() {
 
         {/* Headline */}
         <h1 className="font-syne font-extrabold leading-[0.9] tracking-tightest mb-3">
-          <span className="hero-line-1 block text-[clamp(56px,10vw,112px)]" style={{ color: "var(--fg-primary)" }}>
+          <span className="hero-line-1 block text-[clamp(56px,10vw,112px)] max-[480px]:text-[11.5vw]" style={{ color: "var(--fg-primary)" }}>
             Digital.
           </span>
-          <span className="hero-line-2 block text-[clamp(56px,10vw,112px)]" style={{ color: "var(--orange)" }}>
+          <span className="hero-line-2 block text-[clamp(56px,10vw,112px)] max-[480px]:text-[11.5vw]" style={{ color: "var(--orange)" }}>
             Done different.
           </span>
         </h1>
