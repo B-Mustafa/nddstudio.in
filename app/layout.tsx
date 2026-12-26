@@ -9,6 +9,7 @@ import Chatbot from "@/components/Chatbot";
 import "../app/globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ const themeScript = `(function(){try{var s=localStorage.getItem('ndd-theme');if(
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const gaId = process.env.GA_MEASUREMENT_ID?.trim() ?? "";
   return (
     <html lang="en" className={`${syne.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <body className="grain" suppressHydrationWarning>
@@ -49,8 +51,10 @@ export default function RootLayout({
           <SmoothScroll>
             <SpeedInsights />
             <Analytics />
-            {children}
-            <Chatbot />
+            <GoogleAnalytics measurementId={/^G-[A-Z0-9]{10}$/.test(gaId) ? gaId : ""}>
+              {children}
+              <Chatbot />
+            </GoogleAnalytics>
           </SmoothScroll>
         </ThemeProvider>
       </body>

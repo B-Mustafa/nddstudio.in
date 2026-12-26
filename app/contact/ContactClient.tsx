@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
+import { trackLead } from "@/components/GoogleAnalytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,6 +76,7 @@ export default function ContactClient() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send");
       setFormState("success");
+      if (data.success) trackLead();
       gsap.from(".success-block", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" });
     } catch (err: unknown) {
       setFormState("error");

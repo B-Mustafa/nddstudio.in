@@ -7,6 +7,7 @@ import { specialtyList } from "@/data/specialties";
 import { serviceLinks } from "@/data/service-links";
 import Logo from "./Logo";
 import HostingerPartner from "./HostingerPartner";
+import { AnalyticsSettings } from "./GoogleAnalytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -145,6 +146,7 @@ export default function Footer({ animate = true }: { animate?: boolean }) {
           <span className="text-[11px] font-light" style={{ color: "var(--fg-faint)" }}>
             © {new Date().getFullYear()} NDD.Studio. All rights reserved.
           </span>
+          <AnalyticsSettings />
           <span className="text-[11px] font-light" style={{ color: "var(--fg-faint)" }}>
             Godhra, Gujarat · India · nddstudio.in
           </span>
