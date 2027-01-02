@@ -1,3 +1,4 @@
+import { enquiryPath } from "@/data/enquiries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cursor from "@/components/Cursor";
@@ -38,7 +39,7 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <>
       <Cursor />
-      <Navbar />
+      <Navbar quoteHref={enquiryPath(p.specialty ?? p.services[0], p.slug)} />
       <StructuredData data={{
         "@graph": [
           { "@type": "CreativeWork", name: p.title, url, image: origin + projectImage(p), description: p.summary,
@@ -95,7 +96,7 @@ export default async function CaseStudy({ params }: Props) {
         </article>
         <div className="flex flex-wrap justify-between items-center gap-6 mt-16 pt-10 border-t border-theme font-medium text-sm">
           <Link href="/work" className="hover:underline">← All projects</Link>
-          <Link href="/contact" className="bg-orange rounded-lg px-6 py-3 text-white hover:bg-orange-dark">Discuss a similar project</Link>
+          <Link href={enquiryPath(p.specialty ?? p.services[0], p.slug)} className="bg-orange rounded-lg px-6 py-3 text-white hover:bg-orange-dark">Discuss a similar project</Link>
           <Link href={projectPath(next)} className="hover:underline">Next · {next.name} →</Link>
         </div>
       </main>

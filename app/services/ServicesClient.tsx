@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { enquiryPath } from "@/data/enquiries";
 import { specialtyList } from "@/data/specialties";
 import { services } from "@/data/services";
 import { servicePath, type ServiceId } from "@/data/service-links";
@@ -169,7 +170,7 @@ export default function ServicesClient() {
     <>
       <Cursor />
       <div ref={pageRef}>
-        <Navbar />
+        <Navbar quoteHref="/contact?from=services#contact-form" />
         <main>
 
           {/* ── HERO ──────────────────────────────────────────────────────── */}
@@ -214,7 +215,7 @@ export default function ServicesClient() {
 
               <div className="srv-hero-cta flex flex-wrap gap-3">
                 <Link
-                  href="/contact"
+                  href="/contact?from=services#contact-form"
                   className="text-white text-[13px] font-medium px-6 py-3 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
                   style={{ background: "var(--orange)" }}
                 >
@@ -306,7 +307,8 @@ export default function ServicesClient() {
                   </Link>
                 ))}
               </div>
-              <nav aria-label="Product and retail services" className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-sm">
+              <nav aria-label="Pricing and specialist services" className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-sm">
+                <Link href="/guides/website-cost" className="underline decoration-orange underline-offset-4">Website pricing guide</Link>
                 {specialtyList.map(({ path, label }) => (
                   <Link key={path} href={path} className="underline decoration-orange underline-offset-4">{label}</Link>
                 ))}
@@ -398,7 +400,7 @@ export default function ServicesClient() {
                           </div>
                         </div>
                         <Link
-                          href="/contact"
+                          href={enquiryPath(activeData.id, "services")}
                           className="text-white text-[12px] font-medium px-4 py-2.5 rounded-lg whitespace-nowrap transition-all hover:scale-[1.03]"
                           style={{ background: activeData.color }}
                         >
@@ -512,7 +514,7 @@ export default function ServicesClient() {
                             <span style={{ color: "var(--fg-primary)" }}>{activeData.title}</span>?
                           </p>
                           <Link
-                            href="/contact"
+                            href={enquiryPath(activeData.id, "services")}
                             className="flex-shrink-0 text-white text-[11px] font-medium px-4 py-2 rounded-lg transition-all hover:scale-[1.03]"
                             style={{ background: activeData.color }}
                           >
@@ -618,7 +620,7 @@ export default function ServicesClient() {
                         {bundle.save}
                       </span>
                       <Link
-                        href="/contact"
+                        href="/contact?from=services#contact-form"
                         className="text-[11px] font-medium px-4 py-2 rounded-lg transition-all hover:scale-[1.03]"
                         style={{ border: `1px solid ${bundle.color}35`, color: bundle.color }}
                       >
@@ -707,7 +709,7 @@ export default function ServicesClient() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Link
-                    href="/contact"
+                    href="/contact?from=services#contact-form"
                     className="bg-white font-bold text-[13px] px-7 py-3.5 rounded-lg transition-all hover:bg-white/90 hover:scale-[1.03]"
                     style={{ color: "var(--orange)" }}
                   >

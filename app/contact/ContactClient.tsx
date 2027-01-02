@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { specialties } from "@/data/specialties";
+import { briefs, enquiryFor, whatsappLink, type Enquiry } from "@/data/enquiries";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
@@ -12,17 +12,14 @@ import { trackLead } from "@/components/GoogleAnalytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type FormState = "idle" | "submitting" | "success" | "error";
+type FormState = "idle" | "submitting" | "error";
 interface FormData {
   name: string; email: string; phone: string;
   service: string; budget: string; message: string;
 }
 
-const services = [
-  "SEO & Search", "Website Design & Dev", specialties.shopify.option, specialties.catalogue.option, "App Development",
-  "UI / UX Design", "Brand & Graphic Design", specialties.reels.option, "Digital Marketing",
-  "Multiple services / not sure yet",
-];
+const services = Object.values(briefs).map(brief => brief.label);
+const general = "Multiple services / not sure yet";
 const budgets = [
   "Under ₹10,000", "₹10,000 – ₹30,000", "₹30,000 – ₹75,000",
   "₹75,000 – ₹1,50,000", "₹1,50,000+", "Let's discuss",
@@ -30,14 +27,19 @@ const budgets = [
 
 const contactMethods = [
   {
+    icon: <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.6-5a9 9 0 1 1 16.4-4.5Z"/><path d="M8 10h8M8 14h5"/></svg>,
+    label: "WhatsApp", value: "+91 91065 79181",
+    href: whatsappLink(), sub: "Discuss your project",
+  },
+  {
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
     label: "Email us", value: "hello@nddstudio.in",
     href: "mailto:hello@nddstudio.in", sub: "We reply within 24 hours",
   },
   {
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>,
-    label: "Response time", value: "Within 24 hours",
-    href: "#contact-form", sub: "Usually same day",
+    label: "Request a quote", value: "Send a project brief",
+    href: "#contact-form", sub: "Get a scope and timeline",
   },
   {
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>,
@@ -54,6 +56,8 @@ const faqs = [
 ];
 
 export default function ContactClient() {
+  const router = useRouter();
+  const source = useRef("");
   const pageRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState<FormData>({ name: "", email: "", phone: "", service: "", budget: "", message: "" });
   const [formState, setFormState] = useState<FormState>("idle");
@@ -61,34 +65,42 @@ export default function ContactClient() {
   const [focused, setFocused] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const selected = (Object.keys(briefs) as Enquiry[]).find(key => briefs[key].label === formData.service);
+  const prompt = selected ? briefs[selected].prompt : "What would you like to build? Share a goal and any deadline.";
   const update = (f: keyof FormData, v: string) => setFormData(p => ({ ...p, [f]: v }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formState === "submitting") return;
     setFormState("submitting");
     setErrorMsg("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, source: source.current }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to send");
-      setFormState("success");
-      if (data.success) trackLead();
-      gsap.from(".success-block", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" });
-    } catch (err: unknown) {
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success !== true) {
+        setFormState("error");
+        setErrorMsg(data?.error || "Your message could not be sent. Your brief is still here.");
+        return;
+      }
+      // A tracking failure must never cause a visitor to resend an accepted brief.
+      try { trackLead(); } catch { /* Analytics is optional. */ }
+      router.replace("/contact/thanks");
+    } catch {
       setFormState("error");
-      setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please email us directly.");
+      setErrorMsg("We couldn’t confirm delivery. Your brief is still here.");
     }
   };
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("service");
-    const match = Object.entries(specialties).find(([key]) => key === requested);
-    if (match) {
-      setFormData(current => current.service ? current : { ...current, service: match[1].option });
+    const params = new URLSearchParams(window.location.search);
+    const requested = enquiryFor(params.get("service"));
+    source.current = params.get("from") || requested || "";
+    if (requested) {
+      setFormData(current => current.service ? current : { ...current, service: briefs[requested].label });
     }
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.1 });
@@ -100,10 +112,6 @@ export default function ContactClient() {
       gsap.to(".contact-glow", {
         y: -80, ease: "none",
         scrollTrigger: { trigger: ".contact-hero", start: "top top", end: "bottom top", scrub: 1.5 },
-      });
-      gsap.from(".contact-form-wrap", {
-        opacity: 0, y: 48, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: ".contact-form-wrap", start: "top 85%", once: true },
       });
       gsap.set(".why-card", { opacity: 0, y: 32 });
       ScrollTrigger.create({
@@ -123,14 +131,14 @@ export default function ContactClient() {
   const fieldStyle = (name: string): React.CSSProperties => ({
     width: "100%", background: "var(--bg-tertiary)",
     border: `1px solid ${focused === name ? "var(--orange)" : "var(--border)"}`,
-    borderRadius: 10, padding: "13px 16px", fontSize: 13,
+    borderRadius: 10, padding: "13px 16px", fontSize: 16,
     color: "var(--fg-primary)", outline: "none", transition: "border-color .2s",
     fontFamily: "'DM Sans', sans-serif", fontWeight: 300,
   });
   const labelStyle: React.CSSProperties = {
     display: "block", fontSize: 11, fontWeight: 500,
     letterSpacing: "0.06em", textTransform: "uppercase",
-    color: "var(--fg-faint)", marginBottom: 7,
+    color: "var(--fg-secondary)", marginBottom: 7,
   };
 
   return (
@@ -158,17 +166,17 @@ export default function ContactClient() {
                     <span className="text-[10px] font-medium tracking-[0.14em] uppercase" style={{ color: "var(--orange-light)" }}>Let&apos;s talk</span>
                   </div>
                   <h1 className="contact-h1 font-syne font-extrabold leading-[0.92] tracking-tight mb-5">
-                    <span className="block text-[clamp(44px,8vw,88px)]" style={{ color: "var(--fg-primary)" }}>Start something</span>
-                    <span className="block text-[clamp(44px,8vw,88px)]" style={{ color: "var(--orange)" }}>great.</span>
+                    <span className="block text-[clamp(44px,8vw,88px)]" style={{ color: "var(--fg-primary)" }}>Tell us about</span>
+                    <span className="block text-[clamp(44px,8vw,88px)]" style={{ color: "var(--orange)" }}>your project.</span>
                   </h1>
                   <p className="contact-sub text-[15px] lg:text-[17px] font-light leading-relaxed" style={{ color: "var(--fg-secondary)" }}>
-                    Tell NDD Studio about your website, app or marketing project. Our Godhra team will reply within 24 hours to arrange a free consultation.
+                    Send your brief or message our Godhra team on WhatsApp. We’ll review your goals and arrange a free consultation.
                   </p>
                 </div>
 
                 <div className="flex flex-col gap-4 lg:min-w-[280px]">
                   {contactMethods.map((m) => (
-                    <a key={m.label} href={m.href}
+                    <a key={m.label} href={m.label === "WhatsApp" ? whatsappLink(selected) : m.href}
                       target={m.href.startsWith("http") ? "_blank" : undefined}
                       rel={m.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="contact-method flex items-center gap-4 rounded-xl p-4 group transition-all duration-200"
@@ -181,13 +189,13 @@ export default function ContactClient() {
                         {m.icon}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[10px] font-medium tracking-[0.08em] uppercase mb-0.5" style={{ color: "var(--fg-faint)" }}>{m.label}</div>
+                        <div className="text-[10px] font-medium tracking-[0.08em] uppercase mb-0.5" style={{ color: "var(--fg-secondary)" }}>{m.label}</div>
                         <div className="text-[13px] font-medium truncate" style={{ color: "var(--fg-primary)" }}>{m.value}</div>
                         <div className="text-[11px] font-light" style={{ color: "var(--fg-muted)" }}>{m.sub}</div>
                       </div>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
                         className="ml-auto flex-shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        style={{ color: "var(--fg-faint)" }}>
+                        style={{ color: "var(--fg-secondary)" }}>
                         <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
                       </svg>
                     </a>
@@ -208,7 +216,7 @@ export default function ContactClient() {
                     <span className="font-syne font-extrabold text-[11px] mt-0.5 flex-shrink-0" style={{ color: "var(--orange)", opacity: 0.6 }}>{step.n}</span>
                     <div>
                       <div className="font-syne font-extrabold text-[12px] mb-0.5" style={{ color: "var(--fg-primary)" }}>{step.t}</div>
-                      <div className="text-[11px] font-light leading-snug" style={{ color: "var(--fg-faint)" }}>{step.d}</div>
+                      <div className="text-[11px] font-light leading-snug" style={{ color: "var(--fg-secondary)" }}>{step.d}</div>
                     </div>
                   </div>
                 ))}
@@ -223,36 +231,17 @@ export default function ContactClient() {
 
                 {/* Form */}
                 <div className="contact-form-wrap flex-1 min-w-0">
-                  {formState === "success" ? (
-                    <div className="success-block rounded-2xl p-10 flex flex-col items-center justify-center text-center min-h-[500px]"
-                      style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
-                        style={{ background: "rgba(40,200,64,0.12)", border: "2px solid rgba(40,200,64,0.3)" }}>
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#28C840" strokeWidth="2.5" strokeLinecap="round">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                      </div>
-                      <h2 className="font-syne font-extrabold text-[28px] tracking-tight mb-3" style={{ color: "var(--fg-primary)" }}>
-                        We&apos;ve got your message.
-                      </h2>
-                      <p className="text-[14px] font-light leading-relaxed mb-8 max-w-sm" style={{ color: "var(--fg-muted)" }}>
-                        Thanks {formData.name.split(" ")[0]}! We&apos;ll review your brief and reach out within 24 hours to schedule your free discovery call.
-                      </p>
-                      <div className="flex flex-wrap gap-3 justify-center">
-                        <Link href="/" className="text-[13px] font-medium px-5 py-2.5 rounded-lg transition-all hover:scale-[1.03]"
-                          style={{ background: "var(--orange)", color: "white" }}>Back to home</Link>
-                        <Link href="/services" className="text-[13px] font-light px-5 py-2.5 rounded-lg transition-all hover:scale-[1.02]"
-                          style={{ border: "1px solid var(--border)", color: "var(--fg-secondary)" }}>Explore our services</Link>
-                      </div>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="rounded-2xl overflow-hidden"
+                    <noscript>
+                      <style>{".contact-form-wrap form { display: none }"}</style>
+                      <p className="p-6 leading-7">To request a quote without JavaScript, <a className="underline" href="mailto:hello@nddstudio.in">email your brief</a> or <a className="underline" href={whatsappLink()}>message us on WhatsApp</a>. Include your project, location and deadline.</p>
+                    </noscript>
+                    <form method="post" action="/api/contact" onSubmit={handleSubmit} className="rounded-2xl overflow-hidden"
                       style={{ border: "1px solid var(--border)", background: "var(--bg-card)" }}>
-                      <div className="px-7 py-5 flex items-center justify-between"
+                      <div className="px-5 sm:px-7 py-5 flex flex-wrap gap-3 items-center justify-between"
                         style={{ borderBottom: "1px solid var(--border)", background: "var(--bg-tertiary)" }}>
                         <div>
                           <div className="font-syne font-extrabold text-[16px] tracking-tight" style={{ color: "var(--fg-primary)" }}>Project brief</div>
-                          <div className="text-[11px] font-light mt-0.5" style={{ color: "var(--fg-faint)" }}>Takes about 3 minutes · All fields help us prepare better</div>
+                          <div className="text-[11px] font-light mt-0.5" style={{ color: "var(--fg-secondary)" }}>About 3 minutes · * Required</div>
                         </div>
                         <div className="flex items-center gap-1.5 text-[10px] font-medium px-3 py-1.5 rounded-full"
                           style={{ background: "rgba(40,200,64,0.1)", border: "1px solid rgba(40,200,64,0.25)", color: "#28C840" }}>
@@ -261,72 +250,76 @@ export default function ContactClient() {
                         </div>
                       </div>
 
-                      <div className="p-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                          <label style={labelStyle}>Your name *</label>
-                          <input type="text" required placeholder="Your full name" value={formData.name}
+                          <label htmlFor="brief-name" style={labelStyle}>Your name *</label>
+                          <input id="brief-name" name="name" type="text" autoComplete="name" maxLength={100} required placeholder="Your full name" value={formData.name}
                             onChange={e => update("name", e.target.value)}
                             onFocus={() => setFocused("name")} onBlur={() => setFocused(null)}
                             style={fieldStyle("name")}/>
                         </div>
                         <div>
-                          <label style={labelStyle}>Email address *</label>
-                          <input type="email" required placeholder="you@company.com" value={formData.email}
+                          <label htmlFor="brief-email" style={labelStyle}>Email address *</label>
+                          <input id="brief-email" name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@company.com" value={formData.email}
                             onChange={e => update("email", e.target.value)}
                             onFocus={() => setFocused("email")} onBlur={() => setFocused(null)}
                             style={fieldStyle("email")}/>
                         </div>
                         <div>
-                          <label style={labelStyle}>WhatsApp (optional)</label>
-                          <input type="tel" placeholder="+91 XXXXX XXXXX" value={formData.phone}
+                          <label htmlFor="brief-phone" style={labelStyle}>WhatsApp (optional)</label>
+                          <input id="brief-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="+91 XXXXX XXXXX" value={formData.phone}
                             onChange={e => update("phone", e.target.value)}
                             onFocus={() => setFocused("phone")} onBlur={() => setFocused(null)}
                             style={fieldStyle("phone")}/>
                         </div>
                         <div>
-                          <label style={labelStyle}>Service needed *</label>
-                          <select required value={formData.service}
+                          <label htmlFor="brief-service" style={labelStyle}>Service needed *</label>
+                          <select id="brief-service" name="service" required value={formData.service}
                             onChange={e => update("service", e.target.value)}
                             onFocus={() => setFocused("service")} onBlur={() => setFocused(null)}
-                            style={{ ...fieldStyle("service"), cursor: "pointer" }}>
+                            style={{ ...fieldStyle("service"), paddingInline: 10, cursor: "pointer", textOverflow: "ellipsis" }}>
                             <option value="" disabled>Select a service</option>
-                            {services.map(s => <option key={s} value={s} style={{ background: "#111", color: "white" }}>{s}</option>)}
+                            {[...services, general].map(s => <option key={s} value={s} style={{ background: "#111", color: "white" }}>
+                              {s === briefs.catalogue.label ? "WooCommerce catalogue" : s === briefs.web.label ? "Website design" : s}
+                            </option>)}
                           </select>
                         </div>
                         <div className="md:col-span-2">
-                          <label style={labelStyle}>Budget range</label>
+                          <span style={labelStyle}>Budget range (optional)</span>
                           <div className="flex flex-wrap gap-2">
                             {budgets.map(b => (
-                              <button key={b} type="button" onClick={() => update("budget", b)}
-                                className="text-[11px] font-medium px-3 py-2 rounded-lg transition-all duration-200 hover:scale-[1.03]"
-                                style={{ background: formData.budget === b ? "var(--orange)" : "var(--bg-tertiary)", border: `1px solid ${formData.budget === b ? "var(--orange)" : "var(--border)"}`, color: formData.budget === b ? "white" : "var(--fg-muted)" }}>
+                              <button key={b} type="button" aria-pressed={formData.budget === b} onClick={() => update("budget", formData.budget === b ? "" : b)}
+                                className="text-[12px] font-medium px-3 py-2.5 rounded-lg transition-all duration-200 hover:scale-[1.03]"
+                                style={{ background: formData.budget === b ? "var(--orange)" : "var(--bg-tertiary)", border: `1px solid ${formData.budget === b ? "var(--orange)" : "var(--border)"}`, color: formData.budget === b ? "#111" : "var(--fg-secondary)" }}>
                                 {b}
                               </button>
                             ))}
                           </div>
                         </div>
                         <div className="md:col-span-2">
-                          <label style={labelStyle}>Tell us about your project *</label>
-                          <textarea required rows={5}
-                            placeholder="What are you building? What's the goal? Any specific requirements, timeline, or context..."
+                          <label htmlFor="brief-message" style={labelStyle}>Tell us about your project *</label>
+                          <textarea id="brief-message" name="message" required maxLength={1000} rows={5}
+                            placeholder={prompt}
                             value={formData.message} onChange={e => update("message", e.target.value)}
                             onFocus={() => setFocused("message")} onBlur={() => setFocused(null)}
                             style={{ ...fieldStyle("message"), resize: "vertical", minHeight: 120 }}/>
                           <div className="flex justify-between mt-1.5">
-                            <span className="text-[10px]" style={{ color: "var(--fg-faint)" }}>The more detail, the better we can prepare.</span>
-                            <span className="text-[10px]" style={{ color: formData.message.length > 500 ? "var(--orange)" : "var(--fg-faint)" }}>{formData.message.length} / 1000</span>
+                            <span className="text-[10px]" style={{ color: "var(--fg-secondary)" }}>The more detail, the better we can prepare.</span>
+                            <span className="text-[10px]" style={{ color: formData.message.length > 950 ? "var(--orange)" : "var(--fg-secondary)" }}>{formData.message.length} / 1000</span>
                           </div>
                         </div>
 
                         {formState === "error" && (
-                          <div className="md:col-span-2 rounded-lg px-4 py-3 text-[12px] font-light"
+                          <div role="alert" className="md:col-span-2 rounded-lg px-4 py-3 text-sm"
                             style={{ background: "rgba(232,70,70,0.1)", border: "1px solid rgba(232,70,70,0.25)", color: "#e84646" }}>
-                            {errorMsg}
+                            {errorMsg}{" "}
+                            <a className="underline text-fg" href={whatsappLink(selected)} target="_blank" rel="noopener noreferrer">Use WhatsApp</a>
+                            {" or "}<a className="underline text-fg" href="mailto:hello@nddstudio.in">email the studio</a>.
                           </div>
                         )}
 
                         <div className="md:col-span-2 flex items-center justify-between gap-4 flex-wrap">
-                          <p className="text-[11px] font-light" style={{ color: "var(--fg-faint)" }}>
+                          <p className="text-[11px] font-light" style={{ color: "var(--fg-secondary)" }}>
                             We read every submission. No auto-replies, no spam.
                           </p>
                           <button type="submit" disabled={formState === "submitting"}
@@ -343,7 +336,6 @@ export default function ContactClient() {
                         </div>
                       </div>
                     </form>
-                  )}
                 </div>
 
                 {/* Sidebar */}
@@ -354,7 +346,7 @@ export default function ContactClient() {
                         style={{ background: "var(--orange-bg)", border: "1px solid var(--orange-border)", color: "var(--orange)" }}>M</div>
                       <div>
                         <div className="font-syne font-extrabold text-[14px]" style={{ color: "var(--fg-primary)" }}>Mustafa Bhikhapur</div>
-                        <div className="text-[11px] font-light" style={{ color: "var(--fg-faint)" }}>Founder · NDD.Studio</div>
+                        <div className="text-[11px] font-light" style={{ color: "var(--fg-secondary)" }}>Founder · NDD.Studio</div>
                       </div>
                     </div>
                     <p className="text-[12px] font-light leading-relaxed" style={{ color: "var(--fg-secondary)" }}>
@@ -374,7 +366,7 @@ export default function ContactClient() {
                   </div>
 
                   <div className="rounded-xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-                    <div className="text-[10px] font-medium tracking-[0.1em] uppercase mb-4" style={{ color: "var(--fg-faint)" }}>What happens next</div>
+                    <div className="text-[10px] font-medium tracking-[0.1em] uppercase mb-4" style={{ color: "var(--fg-secondary)" }}>What happens next</div>
                     <div className="flex flex-col gap-3">
                       {[
                         { n: "1", t: "We read your brief",  d: "Carefully. Same day." },
@@ -387,7 +379,7 @@ export default function ContactClient() {
                             style={{ background: "var(--orange-bg)", border: "1px solid var(--orange-border)", color: "var(--orange)" }}>{s.n}</div>
                           <div>
                             <div className="text-[12px] font-medium" style={{ color: "var(--fg-primary)" }}>{s.t}</div>
-                            <div className="text-[11px] font-light" style={{ color: "var(--fg-faint)" }}>{s.d}</div>
+                            <div className="text-[11px] font-light" style={{ color: "var(--fg-secondary)" }}>{s.d}</div>
                           </div>
                         </div>
                       ))}
@@ -395,9 +387,9 @@ export default function ContactClient() {
                   </div>
 
                   <div className="rounded-xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-                    <div className="text-[10px] font-medium tracking-[0.1em] uppercase mb-3" style={{ color: "var(--fg-faint)" }}>Prefer to reach out directly?</div>
+                    <div className="text-[10px] font-medium tracking-[0.1em] uppercase mb-3" style={{ color: "var(--fg-secondary)" }}>Prefer to reach out directly?</div>
                     <div className="flex flex-col gap-2">
-                      <a href="https://wa.me/919106579181?text=Hi%20Mustafa%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20NDD%20Studio."
+                      <a href={whatsappLink(selected)}
                         target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-3 p-3 rounded-lg text-[12px] font-medium transition-all hover:scale-[1.02]"
                         style={{ background: "rgba(37,211,102,0.1)", border: "1px solid rgba(37,211,102,0.25)", color: "#25D366" }}>

@@ -43,7 +43,7 @@ for (const [slug, note, key, label] of [
     } else {
       assert.doesNotMatch(main(page), /Two different buying journeys|Read case study/);
     }
-    assert.ok(main(page).includes('href="/contact?service=' + key + '"'));
+    assert.ok(main(page).includes('href="/contact?service=' + key + '#contact-form"'));
     assert.ok(pages.get("/contact").includes('value="' + label + '"'));
     const graph = [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
       .flatMap(m => JSON.parse(m[1])["@graph"] ?? []);
@@ -53,3 +53,59 @@ for (const [slug, note, key, label] of [
     assert.ok(graph.some(n => n["@type"] === "BreadcrumbList" && n.itemListElement.at(-1).item === item.url));
   });
 }
+
+test("pricing guide is linked, crawlable and uses the published rates", () => {
+  const guide = "/guides/website-cost";
+  for (const page of ["/", "/services", "/services/web-design-development", "/services/woocommerce-catalogue"]) {
+    assert.ok(pages.get(page).includes('href="' + guide + '"'), page);
+  }
+  const html = pages.get(guide);
+  assert.match(html, /₹30,000/);
+  assert.match(html, /₹15,000\/mo/);
+  assert.match(html, /"@type":"Article"/);
+  assert.match(html, /service=catalogue&amp;from=pricing#contact-form/);
+  for (const work of ["smbbmt", "al-aiman-sanitary"]) {
+    assert.ok(pages.get("/").includes('href="/work/' + work + '"'));
+  }
+});
+
+test("every service has an actionable quote link and an NDD WhatsApp link", () => {
+  const services = {
+    "web-design-development": "web", seo: "seo", "app-development": "apps", "ui-ux-design": "design",
+    "branding-graphic-design": "brand", "digital-marketing": "marketing",
+    "woocommerce-catalogue": "catalogue", "shopify-development": "shopify", "product-reels": "reels",
+  };
+  for (const [slug, id] of Object.entries(services)) {
+    const html = pages.get("/services/" + slug).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    const target = 'href="/contact?service=' + id + '#contact-form"';
+    assert.ok(html.includes(target), slug);
+    const header = pages.get("/services/" + slug).match(/<header class="studio-header[^>]*>([\s\S]*?)<\/header>/)[1];
+    assert.equal(header.split(target).length - 1, 2, slug + " desktop and mobile quote links");
+    assert.ok(html.includes('href="https://wa.me/919106579181?text='), slug);
+  }
+  const contact = pages.get("/contact");
+  for (const field of ["name", "email", "phone", "service", "message"]) {
+    assert.ok(contact.includes('for="brief-' + field + '"') && contact.includes('id="brief-' + field + '"'));
+  }
+  assert.ok(!pages.has("/contact/thanks"));
+  assert.match(read("contact/thanks.html"), /name="robots" content="noindex, nofollow"/);
+});
+
+test("catalogue example can be read before scripts load", () => {
+  const page = pages.get("/services/woocommerce-catalogue");
+  assert.match(page, /<output[^>]*>Please quote/);
+  assert.match(page, /stainless steel flat washers/);
+  assert.match(page, /href="\/work\/smbbmt"/);
+});
+
+test("contact details stay out of URLs and there is an alternative without JavaScript", () => {
+  const contact = pages.get("/contact");
+  assert.match(contact, /<form[^>]*method="post"/i);
+  assert.match(contact, /<noscript>[\s\S]*?mailto:hello@nddstudio\.in[\s\S]*?wa\.me[\s\S]*?<\/noscript>/);
+  assert.match(contact, /rel="canonical" href="https:\/\/www\.nddstudio\.in\/contact"/);
+  for (const [path, page] of pages) {
+    if (!path.startsWith("/work/")) continue;
+    const slug = path.split("/").at(-1);
+    assert.ok(page.includes("&amp;from=" + slug + "#contact-form"), path);
+  }
+});

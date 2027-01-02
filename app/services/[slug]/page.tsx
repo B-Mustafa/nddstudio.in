@@ -1,3 +1,5 @@
+import QuoteLinks from "@/components/QuoteLinks";
+import { enquiryPath } from "@/data/enquiries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cursor from "@/components/Cursor";
@@ -46,7 +48,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <Cursor />
-      <Navbar />
+      <Navbar quoteHref={enquiryPath(id)} />
       <StructuredData data={{
         "@graph": [
           {
@@ -88,7 +90,8 @@ export default async function ServicePage({ params }: Props) {
                 <p className={label}>Starting at</p>
                 <p className="font-syne font-extrabold text-2xl sm:text-3xl mt-2">{startingAt}</p>
                 <p className={`text-sm mt-3 ${copy}`}>{timeline}</p>
-                <Link href="/contact" className="mt-8 inline-block bg-orange text-white rounded-lg px-5 py-3 font-medium hover:bg-orange-dark">Request a quote →</Link>
+                <QuoteLinks service={id} />
+                {id === "web" && <Link href="/guides/website-cost" className="block mt-3 text-sm underline underline-offset-4 decoration-orange">What affects website pricing?</Link>}
               </aside>
             </div>
           </div>
@@ -100,7 +103,7 @@ export default async function ServicePage({ params }: Props) {
               <ul className="mt-7">
                 {deliverables.map(item => (
                   <li key={item} className="border-b border-theme py-3 flex gap-4">
-                    <span aria-hidden="true" className="text-accent">↗</span>{item}
+                    <span aria-hidden="true" className="text-accent">→</span>{item}
                   </li>
                 ))}
               </ul>
@@ -129,9 +132,32 @@ export default async function ServicePage({ params }: Props) {
             <div>
               <h2 className={heading}>What to send us</h2>
               <p className={`mt-5 ${copy}`}>{guide.brief}</p>
-              <Link href="/contact" className="inline-block mt-6 text-[var(--orange-light)] hover:underline">Share your project brief →</Link>
+              <Link href={enquiryPath(id)} className="inline-block mt-6 text-[var(--orange-light)] hover:underline">Share your project brief →</Link>
             </div>
           </section>
+          {id === "seo" && (
+            <section className="py-14 border-b border-theme" aria-labelledby="seo-example">
+              <p className={label}>Local SEO example</p>
+              <h2 id="seo-example" className={heading + " mt-4 max-w-3xl"}>Which local searches turn into enquiries?</h2>
+              <p className={copy + " mt-5 max-w-2xl"}>Imagine a plumbing supplier in Godhra. Someone searching for a fitting needs to know if it comes in the right size and whether the shop can supply it locally. Here’s how we’d check the path from that search to a sale.</p>
+              <ol className="grid md:grid-cols-3 gap-8 mt-8">
+                {[
+                  ["Check the search", "In Search Console, look at the words people use to find the product page. Separate searches for the shop name from searches for a product or size."],
+                  ["Answer the buying question", "Show a photo, compatible sizes, where the shop delivers and how to ask about stock. Make it easy to send the product name and quantity from a phone."],
+                  ["Check what reached sales", "Compare visits and WhatsApp clicks with actual requests for a price. Ask which requests became quotes and which were for products the shop doesn’t sell."],
+                ].map(([title, detail], index) => (
+                  <li key={title} className="border-t border-theme pt-5">
+                    <h3 className="font-semibold"><span className="text-accent mr-2">0{index + 1}</span>{title}</h3>
+                    <p className={copy + " mt-3"}>{detail}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-7">
+                <Link href={specialties.catalogue.path} className="underline decoration-orange underline-offset-4">Try a product enquiry example →</Link>
+              </div>
+              <QuoteLinks service="seo" label="Discuss my website" />
+            </section>
+          )}
           {(related.length > 0 || examples.length > 0) && (
             <section className="pt-12">
               <h2 className={heading}>{related.length ? "Related services and projects" : "Related projects"}</h2>

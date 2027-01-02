@@ -42,10 +42,10 @@ export const services = [
         <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
       </svg>
     ),
-    summary: "Websites built in Next.js or Webflow that load in under 2 seconds, look incredible on every device, and are designed with one goal — turning visitors into customers.",
+    summary: "Business websites, product catalogues and Shopify stores built around the next step a customer needs to take, from choosing a product to asking for a price.",
     deliverables: [
       "UI/UX design in Figma",
-      "Next.js or Webflow development",
+      "Next.js, WordPress, Webflow or Shopify development",
       "Mobile-first, responsive layout",
       "CMS integration",
       "SEO-ready structure",

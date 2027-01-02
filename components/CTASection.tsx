@@ -56,7 +56,7 @@ export default function CTASection() {
 
         <div className="cta-btns flex flex-col sm:flex-row gap-3 justify-center items-center">
           <a
-            href="mailto:hello@nddstudio.in"
+            href="/contact?from=home#contact-form"
             className="bg-surface text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
           >
             Start a project →

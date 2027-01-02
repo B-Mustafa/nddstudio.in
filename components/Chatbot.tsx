@@ -16,11 +16,11 @@ const SUGGESTIONS = [
 ];
 
 function MessageContent({ content }: { content: string }) {
-  const parts = content.split(/(https:\/\/[^\s]+|hello@nddstudio\.in|\/(?:contact|about|work|services)(?:\/[a-z0-9-]+)?\b)/g);
+  const parts = content.split(/(https:\/\/[^\s]+|hello@nddstudio\.in|\/(?:contact|about|work|services|guides)(?:\/[a-z0-9-]+)?\b)/g);
   return <>{parts.map((part, index) => {
     const isExternal = part.startsWith("https://");
     const isEmail = part === "hello@nddstudio.in";
-    if (!isExternal && !isEmail && !/^\/(contact|about|work|services)(?:\/[a-z0-9-]+)?$/.test(part)) return part;
+    if (!isExternal && !isEmail && !/^\/(contact|about|work|services|guides)(?:\/[a-z0-9-]+)?$/.test(part)) return part;
     const sponsored = part.startsWith("https://www.hostinger.com/");
     return <a key={index} href={isEmail ? `mailto:${part}` : part} target={isExternal ? "_blank" : undefined} rel={isExternal ? `${sponsored ? "sponsored " : ""}noopener noreferrer` : undefined} className="underline underline-offset-2 break-words font-medium">{part}</a>;
   })}</>;
@@ -263,7 +263,7 @@ export default function Chatbot() {
           {/* Input */}
           <div className="px-4 pb-4 pt-2 flex-shrink-0" style={{ borderTop: "1px solid var(--border)" }}>
             <div className="flex gap-2 mb-3 mt-1">
-              <a href="/contact" className="flex-1 text-center text-xs font-medium rounded-lg px-3 py-2" style={{ background: "var(--orange-bg)", color: "var(--orange)", border: "1px solid var(--orange-border)" }}>Request a quote</a>
+              <a href="/contact?from=chat#contact-form" className="flex-1 text-center text-xs font-medium rounded-lg px-3 py-2" style={{ background: "var(--orange-bg)", color: "var(--orange)", border: "1px solid var(--orange-border)" }}>Request a quote</a>
               <a href="https://wa.me/919106579181" target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-xs font-medium rounded-lg px-3 py-2" style={{ background: "var(--bg-tertiary)", color: "var(--fg-primary)", border: "1px solid var(--border)" }}>WhatsApp Mustafa ↗</a>
             </div>
             <div className="flex items-center gap-2 rounded-xl px-3 py-2"

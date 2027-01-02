@@ -241,7 +241,7 @@ export default function AboutClient() {
     <>
       <Cursor />
       <div ref={pageRef}>
-        <Navbar />
+        <Navbar quoteHref="/contact?from=about#contact-form" />
         <main>
 
           {/* ── HERO ─────────────────────────────────────────────────────── */}
@@ -287,7 +287,7 @@ export default function AboutClient() {
 
               <div className="about-hero-cta flex flex-wrap gap-3">
                 <Link
-                  href="/contact"
+                  href="/contact?from=about#contact-form"
                   className="text-white text-[13px] font-medium px-6 py-3 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
                   style={{ background: "var(--orange)" }}
                 >
@@ -681,7 +681,7 @@ export default function AboutClient() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
-                  href="/contact"
+                  href="/contact?from=about#contact-form"
                   className="bg-white font-bold text-[13px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:bg-white/90 hover:scale-[1.03]"
                   style={{ color: "var(--orange)" }}
                 >

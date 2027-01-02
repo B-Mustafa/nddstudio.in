@@ -10,6 +10,10 @@ export const pages = {
     title: "Web Design & SEO Agency in Godhra, Gujarat | NDD Studio",
     description: "NDD Studio in Godhra, Gujarat builds business websites, Shopify stores and WooCommerce catalogues. Explore our work, local SEO services and project pricing.",
   },
+  "/guides/website-cost": {
+    title: "Website Design Cost in Godhra, Gujarat | NDD Studio",
+    description: "Compare the cost of a business website, WooCommerce catalogue and Shopify store. See NDD Studio’s starting price, ongoing costs and a sample quote brief.",
+  },
   "/services": {
     title: "Web Design, App Development & SEO Services | NDD Studio",
     description: "Compare NDD Studio’s website, app, SEO, UI/UX, branding and digital marketing services. See starting prices in rupees, project timelines and what’s included.",
@@ -19,7 +23,7 @@ export const pages = {
     description: "Plan a Shopify store or redesign with NDD Studio in Godhra. Get help with collections, mobile layouts, product variants, checkout and quote requests.",
   },
   "/services/woocommerce-catalogue": {
-    title: "WooCommerce Catalogue Websites for Suppliers | NDD Studio",
+    title: "B2B WooCommerce Catalogue Design & Quote Requests | NDD Studio",
     description: "Build a WordPress product catalogue with filters, specifications and WhatsApp or email quote requests. See our WooCommerce work for a Dubai supplier.",
   },
   "/services/product-reels": {

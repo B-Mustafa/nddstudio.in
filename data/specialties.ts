@@ -7,4 +7,3 @@ export const specialties = {
 
 export type Specialty = keyof typeof specialties;
 export const specialtyList = Object.values(specialties);
-export const enquiryPath = (key: Specialty) => `/contact?service=${key}`;

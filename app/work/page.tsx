@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <>
       <Cursor />
-      <Navbar />
+      <Navbar quoteHref="/contact?from=work#contact-form" />
       <StructuredData data={{
         "@type": "CollectionPage", name: pages["/work"].title, url: origin + "/work",
         mainEntity: {
@@ -56,7 +56,7 @@ export default function WorkPage() {
               ))}
             </ol>
             <div className="mt-12 flex items-center gap-6 flex-wrap text-sm font-medium">
-              <Link href="/contact" className="rounded-lg bg-orange text-white px-6 py-3 hover:bg-orange-dark">Start a project →</Link>
+              <Link href="/contact?from=work#contact-form" className="rounded-lg bg-orange text-white px-6 py-3 hover:bg-orange-dark">Start a project →</Link>
               <Link href="/services/shopify-development" className="hover:underline">Shopify development →</Link>
               <Link href="/services" className="hover:underline">All services →</Link>
             </div>

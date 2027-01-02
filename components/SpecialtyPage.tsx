@@ -1,3 +1,6 @@
+import { enquiryPath } from "@/data/enquiries";
+import QuoteLinks from "@/components/QuoteLinks";
+import CatalogueDemo from "@/components/CatalogueDemo";
 import Link from "next/link";
 import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
@@ -5,7 +8,7 @@ import Footer from "@/components/Footer";
 import ProjectCover from "@/components/ProjectCover";
 import { StructuredData } from "@/components/StructuredData";
 import { projects, projectPath, projectImage, type Project } from "@/data/projects";
-import { specialties, enquiryPath, type Specialty } from "@/data/specialties";
+import { specialties, type Specialty } from "@/data/specialties";
 import { organizationId, origin, pageMetadata, pages } from "@/lib/site";
 
 type Topic = Exclude<Specialty, "shopify">;
@@ -39,10 +42,10 @@ export default function SpecialtyPage({ topic, name, intro, example, stepsTitle,
   const url = origin + path;
   const heading = "font-syne font-bold text-2xl sm:text-3xl tracking-tight text-balance";
   const paragraph = "text-fg-sec leading-7";
-  const button = <Link href={enquiryPath(topic)} className="mt-6 inline-block rounded-lg bg-orange text-void font-medium px-5 py-3 hover:underline">{action}</Link>;
+  const button = <QuoteLinks service={topic} label={action} />;
   return <>
     <Cursor />
-    <Navbar />
+    <Navbar quoteHref={enquiryPath(topic)} />
     <StructuredData data={{ "@graph": [
       { "@type": "Service", "@id": url + "#service", url, name, serviceType: name,
         provider: { "@id": organizationId }, description: pages[path].description,
@@ -73,6 +76,7 @@ export default function SpecialtyPage({ topic, name, intro, example, stepsTitle,
           <span className="inline-block mt-3 text-sm underline underline-offset-4 decoration-orange">{project.status ? "See the work in progress" : "Read the case study"}</span>
         </Link>
       </header>
+      {topic === "catalogue" && <CatalogueDemo />}
       <section className="border-y border-theme py-14">
         <h2 className={heading}>{stepsTitle}</h2>
         <div className="mt-9 grid md:grid-cols-3 gap-10">
@@ -98,6 +102,7 @@ export default function SpecialtyPage({ topic, name, intro, example, stepsTitle,
       </section>
       <nav aria-label="Related services" className="flex flex-wrap gap-6 text-sm border-t border-theme pt-8">
         <Link className="hover:underline" href="/services">All services</Link>
+        {topic === "catalogue" && <Link className="underline underline-offset-4 decoration-orange" href="/guides/website-cost">Website costs and catalogue pricing</Link>}
         {Object.values(specialties).filter(item => item.path !== path).map(item =>
           <Link key={item.path} className="underline underline-offset-4 decoration-orange" href={item.path}>{item.label}</Link>)}
       </nav>

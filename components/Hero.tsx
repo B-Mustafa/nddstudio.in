@@ -109,7 +109,7 @@ export default function Hero() {
         <div className="absolute top-2/3 left-0 right-0 h-px" style={{ background: "var(--border)" }} />
       </div>
 
-      <div className="relative min-w-0 max-w-7xl mx-auto px-6 lg:px-8 text-center py-24">
+      <div className="relative w-full min-w-0 max-w-7xl mx-auto px-5 lg:px-8 text-center py-14 sm:py-24">
         {/* Badge */}
         <div
           className="hero-badge inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-10"
@@ -122,7 +122,7 @@ export default function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 className="font-syne font-extrabold leading-[0.9] tracking-tightest mb-3">
+        <h1 className="font-syne font-extrabold leading-[0.98] sm:leading-[0.9] tracking-tightest mb-5">
           <span className="hero-line-1 block text-[clamp(56px,10vw,112px)] max-[480px]:text-[11.5vw]" style={{ color: "var(--fg-primary)" }}>
             Digital.
           </span>
@@ -133,7 +133,7 @@ export default function Hero() {
 
         {/* Sub */}
         <p className="hero-sub max-w-lg mx-auto text-[15px] lg:text-[17px] leading-relaxed font-light mb-10" style={{ color: "var(--fg-secondary)" }}>
-          NDD Studio is a web design and SEO agency in Godhra, Gujarat. We build{" "}
+          NDD Studio is a web design and <a className="underline decoration-orange underline-offset-4" href="/services/seo">SEO agency in Godhra, Gujarat</a>. We build{" "}
           <a className="underline decoration-orange underline-offset-4" href="/services/web-design-development">business websites</a>,{" "}
           <a className="underline decoration-orange underline-offset-4" href="/services/shopify-development">Shopify stores</a> and{" "}
           <a className="underline decoration-orange underline-offset-4" href="/services/woocommerce-catalogue">WooCommerce catalogues</a>{" "}
@@ -143,11 +143,11 @@ export default function Hero() {
         {/* CTAs */}
         <div className="hero-ctas flex flex-col sm:flex-row gap-3 justify-center items-center">
           <a
-            href="/contact"
-            className="text-white font-medium text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.97]"
+            href="/contact?from=home#contact-form"
+            className="text-void font-semibold text-[14px] px-7 py-3.5 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.97]"
             style={{ background: "var(--orange)" }}
           >
-            Start a project →
+            Get a project quote →
           </a>
           <a
             href="/services"
@@ -157,8 +157,12 @@ export default function Hero() {
           </a>
         </div>
 
+        <a href="/guides/website-cost" className="inline-block mt-5 underline decoration-orange underline-offset-4 text-sm text-fg-sec hover:text-fg">
+          How much does a website cost?
+        </a>
+
         {/* Stats */}
-        <div className="flex flex-wrap justify-center gap-12 lg:gap-16 mt-20">
+        <div className="flex flex-wrap justify-center gap-x-7 gap-y-8 sm:gap-12 lg:gap-16 mt-12 sm:mt-20 mb-10 sm:mb-0">
           {[
             { num: "50+",  label: "Projects delivered",  target: "50+"  },
             { num: "98%",  label: "Client satisfaction", target: "98%"  },
@@ -173,7 +177,7 @@ export default function Hero() {
               >
                 {stat.num}
               </div>
-              <div className="text-[11px] mt-1.5 tracking-wide" style={{ color: "var(--fg-faint)" }}>
+              <div className="text-[11px] mt-1.5 tracking-wide" style={{ color: "var(--fg-secondary)" }}>
                 {stat.label}
               </div>
             </div>

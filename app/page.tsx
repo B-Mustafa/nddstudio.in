@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
+import SelectedWork from "@/components/SelectedWork";
+import { clientReviews } from "@/data/reviews";
 import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -16,12 +18,13 @@ export default function Home() {
     <>
       <Cursor />
       <main>
-        <Navbar />
+        <Navbar quoteHref="/contact?from=home#contact-form" />
         <Hero />
+        <SelectedWork />
         <Services />
         <HostingerPartner />
         <Process />
-        <Testimonials />
+        {clientReviews.length > 0 && <Testimonials />}
         <CTASection />
         <Footer animate={false} />
       </main>

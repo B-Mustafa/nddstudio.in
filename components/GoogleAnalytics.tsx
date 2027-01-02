@@ -80,8 +80,20 @@ export function GoogleAnalytics({ measurementId, children }: { measurementId: st
     function sync(event: StorageEvent) {
       if (event.key === preference || event.key === null) restore();
     }
+    // Opening a chat indicates interest. Only a successful brief counts as a lead.
+    function trackChat(event: MouseEvent) {
+      if (!activeId || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (link?.origin === "https://wa.me" && link.pathname === "/919106579181") {
+        window.gtag?.("event", "whatsapp_click", { send_to: activeId });
+      }
+    }
     window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
+    document.addEventListener("click", trackChat);
+    return () => {
+      window.removeEventListener("storage", sync);
+      document.removeEventListener("click", trackChat);
+    };
   }, [measurementId]);
 
   function choose(choice: Choice) {

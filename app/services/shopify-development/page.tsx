@@ -1,3 +1,5 @@
+import QuoteLinks from "@/components/QuoteLinks";
+import { enquiryPath } from "@/data/enquiries";
 import Link from "next/link";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
@@ -19,7 +21,7 @@ export default function ShopifyPage() {
   return (
     <>
       <Cursor />
-      <Navbar />
+      <Navbar quoteHref={enquiryPath("shopify")} />
       <StructuredData data={{ "@graph": [
         { "@type": "Service", name: "Shopify store design and development", url: origin + path,
           description: pages[path].description, provider: { "@id": organizationId } },
@@ -44,7 +46,7 @@ export default function ShopifyPage() {
           </div>
           <div>
             <p className="text-lg text-fg-sec leading-relaxed">We build and redesign Shopify stores for retail brands and B2B suppliers. We plan how customers find a product, choose a variant and complete an order or request a quote.</p>
-            <Link href="/contact?service=shopify" className="mt-6 inline-block font-medium text-sm bg-orange text-white rounded-lg px-6 py-3 hover:bg-orange-dark">Discuss my store →</Link>
+            <QuoteLinks service="shopify" label="Discuss my store" />
           </div>
         </header>
         <section className="border-t border-theme py-16">
@@ -66,7 +68,7 @@ export default function ShopifyPage() {
           <div>
             <h2 className="font-syne font-bold text-3xl tracking-tight">Planning your store</h2>
             <p className="mt-5 text-fg-sec max-w-sm">Share an existing store link or one sample product, the market you sell in and your target launch date.</p>
-            <Link href="/contact?service=shopify" className="mt-5 inline-block text-[var(--orange-light)] hover:underline">Request a Shopify quote →</Link>
+            <Link href={enquiryPath("shopify")} className="mt-5 inline-block text-[var(--orange-light)] hover:underline">Request a Shopify quote →</Link>
             <p className="mt-5 text-fg-sec max-w-sm">Only taking quote requests? Compare a <Link className="underline decoration-orange underline-offset-4" href="/services/woocommerce-catalogue">WooCommerce product catalogue</Link>.</p>
           </div>
           <div>

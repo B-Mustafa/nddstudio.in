@@ -43,11 +43,11 @@ const RULES: Rule[] = [
   },
   {
     keywords: ["seo", "search engine", "rank", "google", "ranking", "organic", "keyword"],
-    response: "Our SEO service starts at ₹15,000/mo. We cover on-page, technical, and local SEO. Most clients see real movement in rankings within 30–90 days.\n\nWant to start? → /contact",
+    response: "Our SEO service starts at ₹15,000/mo. We cover on-page, technical, and local SEO. See our approach at /services/seo or send your website and the areas you serve at /contact.",
   },
   {
-    keywords: ["website", "web design", "web development", "next.js", "webflow", "landing page", "redesign"],
-    response: "Websites start at ₹30,000. We build in Next.js or Webflow — mobile-first, fast, and designed to convert. Most sites launch in 2–5 weeks.\n\nReady to start? → /contact",
+    keywords: ["website", "website cost", "website pricing", "website price", "web design", "web development", "next.js", "webflow", "landing page", "redesign"],
+    response: "Business websites start at ₹30,000 and typically take 2–5 weeks. Compare the scope for a business website, WooCommerce catalogue or Shopify store in our pricing guide at /guides/website-cost.\n\nRequest an estimate at /contact.",
   },
   {
     keywords: ["app", "mobile", "ios", "android", "flutter", "react native", "application"],

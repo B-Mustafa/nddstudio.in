@@ -1,25 +1,54 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+import { briefs, enquiryFor } from "@/data/enquiries";
+import { projects } from "@/data/projects";
+
+function escapeHtml(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function sourceLabel(source: unknown) {
+  if (source === "home") return "Homepage";
+  if (source === "work") return "Portfolio";
+  if (source === "about") return "About the studio";
+  if (source === "chat") return "Site chat";
+  if (source === "pricing") return "Website cost guide";
+  if (source === "services") return "Services overview";
+  const project = projects.find(p => p.slug === source);
+  if (project) return "Case study — " + project.name;
+  const key = typeof source === "string" ? enquiryFor(source) : undefined;
+  return key ? "Service — " + briefs[key].label : "Contact page";
+}
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { name, email, phone, service, budget, message } = body;
-
-    // Validate required fields
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Name, email, and message are required." },
-        { status: 400 }
-      );
+    if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+      return NextResponse.json({ error: "Unsupported submission format." }, { status: 415 });
+    }
+    const body = await req.json().catch(() => null);
+    const field = (key: string) => typeof body?.[key] === "string" ? body[key].trim() as string : "";
+    const name = field("name"), email = field("email"), message = field("message");
+    const phone = field("phone"), service = field("service"), budget = field("budget");
+    if (!name || !message || !service || !/^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(email) ||
+        [name, email, phone, service, budget].some(v => /[\r\n\0]/.test(v))) {
+      return NextResponse.json({ error: "Please check your name, email, service and project details." }, { status: 400 });
+    }
+    if (name.length > 100 || email.length > 254 || message.length > 1000 ||
+        phone.length > 40 || service.length > 90 || budget.length > 80) {
+      return NextResponse.json({ error: "Please shorten your entry. Project details can contain up to 1,000 characters." }, { status: 400 });
+    }
+    const source = sourceLabel(body.source);
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+      return NextResponse.json({ error: "The form is temporarily unavailable." }, { status: 503 });
     }
 
-    // ── Gmail SMTP transporter ─────────────────────────────────────────────
-    // Set these in your Vercel environment variables:
-    //   GMAIL_USER  → your Gmail address (e.g. bhikhapurmustafa@gmail.com)
-    //   GMAIL_PASS  → 16-char App Password from https://myaccount.google.com/apppasswords
     const transporter = nodemailer.createTransport({
       service: "gmail",
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 20000,
       auth: {
         user: process.env.GMAIL_USER,
         pass: process.env.GMAIL_PASS,
@@ -52,36 +81,36 @@ export async function POST(req: NextRequest) {
   <div class="wrap">
     <div class="header">
       <div class="header-title">New project enquiry — NDD.Studio</div>
-      <div class="header-sub">Submitted via nddstudio.in/contact</div>
+      <div class="header-sub">NDD Studio · ${escapeHtml(source)}</div>
     </div>
     <div class="body">
       <div class="field">
         <div class="field-label">Name</div>
-        <div class="field-value">${name}</div>
+        <div class="field-value">${escapeHtml(name)}</div>
       </div>
       <div class="field">
         <div class="field-label">Email</div>
-        <div class="field-value"><a href="mailto:${email}" style="color:#E8630A;">${email}</a></div>
+        <div class="field-value"><a href="mailto:${escapeHtml(email)}" style="color:#E8630A;">${escapeHtml(email)}</a></div>
       </div>
       ${phone ? `
       <div class="field">
         <div class="field-label">Phone / WhatsApp</div>
-        <div class="field-value">${phone}</div>
+        <div class="field-value">${escapeHtml(phone)}</div>
       </div>` : ""}
       <div class="divider"></div>
       <div class="field">
         <div class="field-label">Service needed</div>
-        <div class="field-value"><span class="badge">${service || "Not specified"}</span></div>
+        <div class="field-value"><span class="badge">${escapeHtml(service)}</span></div>
       </div>
       ${budget ? `
       <div class="field">
         <div class="field-label">Budget range</div>
-        <div class="field-value">${budget}</div>
+        <div class="field-value">${escapeHtml(budget)}</div>
       </div>` : ""}
       <div class="divider"></div>
       <div class="field">
         <div class="field-label">Project details</div>
-        <div class="message-box">${message}</div>
+        <div class="message-box">${escapeHtml(message)}</div>
       </div>
     </div>
     <div class="footer">
@@ -101,6 +130,7 @@ export async function POST(req: NextRequest) {
       text: `
 New project enquiry — NDD.Studio
 =================================
+Source: ${source}
 Name: ${name}
 Email: ${email}
 ${phone ? `Phone: ${phone}` : ""}
@@ -114,10 +144,10 @@ ${message}
 
     return NextResponse.json({ success: true });
 
-  } catch (err) {
-    console.error("Contact form error:", err);
+  } catch {
+    console.error("Contact form delivery failed");
     return NextResponse.json(
-      { error: "Failed to send message. Please try emailing hello@nddstudio.in directly." },
+      { error: "Delivery failed. Your project details are still here." },
       { status: 500 }
     );
   }
